@@ -46,10 +46,12 @@ const repanelElement = (panel: Component, ctx: AdaptContext) => (
 );
 
 /** The `Header` props a `remochi.Header` node maps to. */
-const headerProps = (node: Component): Props => ({
+const headerProps = (node: Component, children?: unknown): Props => ({
   content: node.content,
   size: node.size,
   customClasses: node.customClasses || undefined,
+  // Nested components sit on the Header's baseline beside the `content` nameplate.
+  children: node.children.length > 0 ? children : undefined,
 });
 
 /**
@@ -60,7 +62,7 @@ const headerProps = (node: Component): Props => ({
 const panelChildren = (panel: Component, ctx: AdaptContext) => {
   const first = panel.children.find((child) => child.kind === 'remochi.Header');
   return panel.children.map((child) =>
-    child === first ? <R.Header key={child.id} data-duyo-id={child.id} {...headerProps(child)} /> : ctx.renderNode(child),
+    child === first ? <R.Header key={child.id} data-duyo-id={child.id} {...headerProps(child, child.children.map((grand) => ctx.renderNode(grand)))} /> : ctx.renderNode(child),
   );
 };
 
@@ -559,14 +561,19 @@ export const display: PackEntry[] = [
     name: 'remochi.Header',
     component: R.Header,
     published: { size: { default: 'header', allowed: ['header', 'display'] }, customClasses: '' },
-    props: (node): Props => headerProps(node),
+    props: (node, ctx): Props => headerProps(node, ctx.children),
   }),
 
   adapt({
     name: 'remochi.Label',
     component: R.Label,
-    published: { level: 3 },
-    props: (node, ctx): Props => ({ content: node.content !== '' ? node.content : undefined, level: node.level, children: label(node, ctx) }),
+    published: { as: '', level: 3 },
+    props: (node, ctx): Props => ({
+      content: node.content !== '' ? node.content : undefined,
+      as: node.as || undefined,
+      level: node.level,
+      children: label(node, ctx),
+    }),
   }),
 
   adapt({

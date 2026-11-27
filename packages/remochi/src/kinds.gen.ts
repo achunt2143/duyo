@@ -369,6 +369,9 @@ export interface Remochi_Item extends ControlMembers {
 
 /** remochi.Label */
 export interface Remochi_Label extends ControlMembers {
+  as: string;
+  getAs: () => string;
+  setAs: (value: string) => void;
   level: number;
   getLevel: () => number;
   setLevel: (value: number) => void;

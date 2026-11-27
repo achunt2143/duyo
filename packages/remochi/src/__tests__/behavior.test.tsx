@@ -615,6 +615,28 @@ describe('theming and layout', () => {
     expect(screen.getByRole('heading', { name: 'Section' })).toBeTruthy();
   });
 
+  it('Label forwards as and level', () => {
+    const { container } = mount({ kind: 'remochi.Label', content: 'Section', as: 'h2', level: 2 });
+    expect(container.querySelector('h2')?.textContent).toContain('Section');
+    mount({ kind: 'remochi.Label', content: 'Other', level: 4 });
+    expect(screen.getByRole('heading', { name: 'Other' }).getAttribute('aria-level')).toBe('4');
+  });
+
+  it('Header renders nested components as its children beside the content nameplate', () => {
+    const { container } = mount({
+      kind: 'remochi.Header',
+      content: 'Geckos',
+      size: 'display',
+      components: [{ kind: 'remochi.Button', content: 'Add' }],
+    });
+    const header = container.querySelector('.mochi-header') ?? container.firstElementChild!;
+    expect(header.textContent).toContain('Geckos');
+    const button = container.querySelector('button')!;
+    expect(button.textContent).toContain('Add');
+    expect(header.contains(button)).toBe(true);
+    expect(header.className).toContain('display');
+  });
+
   it('Header forwards customClasses onto the Remochi header', () => {
     const { container } = mount({ kind: 'remochi.Header', content: 'Settings', customClasses: 'banner-header' });
     expect(container.querySelector('.banner-header')?.textContent).toContain('Settings');
