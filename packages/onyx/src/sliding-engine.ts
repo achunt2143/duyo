@@ -419,6 +419,12 @@ export class SlidingEngine {
     state.shouldDragSelect = x0 < state.slide;
     // out of bounds: say where the drag has reached
     if (x0 < state.dragMin || (x0 > state.dragMax && !state.overSliding) || (x0 < state.dragMax && state.overSliding)) {
+      // Enyo leaves the view where the last move put it, which on webOS's touch screen, with its many small moves,
+      // was all but at the limit. A mouse's moves come far apart, and that left the view up to one move short: the
+      // last view stopped with a strip of the one under it showing, not closed against the first. Put it at the limit
+      // it went past, if that is the way the pointer went, and let the views after it follow
+      const limit = x0 < state.dragMin ? state.dragMin : state.dragMax;
+      if ((limit - state.slide) * (x0 - state.slide) > 0) this.#move(i, limit);
       return { select: this.#dragSelect(i) };
     }
     // over-sliding is dragged at a quarter of the speed
