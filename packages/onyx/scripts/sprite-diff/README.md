@@ -27,6 +27,9 @@ Needs Microsoft Edge or Chrome (set `CHROMIUM_PATH` to override) and `ws`
   within 1 device pixel matches it either (forgives sub-pixel shifted edges).
 - **mean**: mean absolute difference over all channels.
 
+It also lays every case out under a page-wide `* { box-sizing: border-box }` (as Remochi's stylesheet
+has) and fails if any box moves.
+
 Cases marked `texture` (noise), `animated` or `byEye` (no sprite-era equivalent) are listed but not scored: they
 are judged by eye. See `report/README.md` for the latest results and the list
 of deliberate differences.

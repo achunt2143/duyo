@@ -6,7 +6,7 @@
 <style>
 	html, body { margin: 0; background: #fff; font-family: Arial, Helvetica, sans-serif; }
 	#cases { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 16px; }
-	.case { display: inline-block; padding: 8px; position: relative; }
+	.case { display: inline-block; padding: 8px; position: relative; box-sizing: content-box; }
 	/* no transitions or blinking carets in screenshots */
 	*, *::before, *::after { transition: none !important; caret-color: transparent !important; }
 	body.paused *, body.paused *::before, body.paused *::after { animation-play-state: paused !important; animation-delay: 0s !important; }
@@ -21,6 +21,12 @@
 	link.href = side === 'before' ? './fixtures/before/css/index.css' : '../../src/css/index.css';
 	document.head.append(link);
 	if (q.has('paused')) document.body.classList.add('paused');
+	// ?reset: the page-wide box-sizing reset many stylesheets carry (Remochi's does); Onyx must not change under it
+	if (q.has('reset')) {
+		const reset = document.createElement('style');
+		reset.textContent = '* { box-sizing: border-box; }';
+		document.head.append(reset);
+	}
 	const root = document.getElementById('cases');
 	for (const c of cases) {
 		if (only.length && !only.some((o) => c.id.includes(o))) continue;

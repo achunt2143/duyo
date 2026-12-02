@@ -10,8 +10,12 @@
   (default `none`, full width as on webOS) centres it. Its outline now runs down its sides and its
   shadow wraps round the top corners; Enyo 1.0's art cut both off at the sides, which only went
   unseen because the dialog was always full width. A full-width dialog looks as before.
+- Onyx keeps its sizes on pages that reset every element to `box-sizing: border-box` (Remochi's
+  stylesheet does): its elements declare `content-box` themselves. Before, a labelled `RowGroup`'s
+  first row rode up into the caption, and the Popup, ToggleButton, ProgressBar, Slider and
+  ProgressButton came out smaller.
 - `scripts/sprite-diff` renders each drawing beside the original at 1×, 1.5× and 2× and reports
-  the differences.
+  the differences, and checks that no specimen moves under a page-wide border-box reset.
 
 ## 1.2.0 — 2026-11-24
 

@@ -41,4 +41,11 @@ export const cases = [
 	{ id: 'enyo2-more', sprites: ['more.png'], width: 240, html: more('') },
 	{ id: 'enyo2-more-active', sprites: ['more.png'], width: 240, html: more('active') },
 	{ id: 'enyo2-grabber', sprites: ['grabbutton.png'], width: 80, bg: '#ddd', html: '<div class="onyx-grabber" style="margin:8px auto"></div>' },
+	// no image here: form controls, so the box model check (a page-wide border-box reset) covers inputs and buttons too
+	{ id: 'layout-form-controls', sprites: [], width: 320, bg: '#eaeaea',
+		html: '<div class="onyx" style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-size:16px">'
+			+ '<label class="onyx-input-decorator onyx-tool-decorator"><input class="onyx-input" placeholder="Name"></label>'
+			+ '<label class="onyx-input-decorator onyx-tool-decorator"><textarea class="onyx-textarea" rows="2" placeholder="Notes"></textarea></label>'
+			+ '<div><button type="button" class="onyx-button">Button</button> <button type="button" class="onyx-button onyx-affirmative">OK</button></div>'
+			+ '<input type="checkbox" class="onyx-checkbox"></div>' },
 ];

@@ -27,6 +27,11 @@ See `../README.md` for what the columns mean.
 - **ConfirmPrompt scrim at 1.5x and 2x**: the old CSS stretched the 1.5x sprite across the width, smearing its grain into horizontal streaks (std 2.1, autocorrelation 0.95 at 1 px); the drawn scrim has the 1x sprite's fine grain at every density (std 3.5). It no longer needs the border and border-image of the old scrim.
 
 
+## Box model
+
+Each case is also laid out under a page-wide `* { box-sizing: border-box }` (Remochi's stylesheet has one), and every
+box must stay where it was. Last run: no case changes.
+
 | case | sprites | scale | size | mismatch | shape | mean | crop |
 |---|---|---|---|---|---|---|---|
 | `rowgroup-unlabeled` | `webos-group-unlabeled.png` `webos-group-unlabeled-1.5.png` | 1× | 316x163 | 0.04% | 0.00% | 0.03% | ![](crops/rowgroup-unlabeled-1x.png) |
@@ -56,8 +61,8 @@ See `../README.md` for what the columns mean.
 | `toaster-dialog-narrow` | `webos-toaster-dialog.png` | 1× | 436x246 | by eye |  |  | ![](crops/toaster-dialog-narrow-1x.png) |
 | `toaster-dialog-narrow` | `webos-toaster-dialog.png` | 1.5× | 654x369 | by eye |  |  | ![](crops/toaster-dialog-narrow-1_5x.png) |
 | `toaster-dialog-narrow` | `webos-toaster-dialog.png` | 2× | 872x492 | by eye |  |  | ![](crops/toaster-dialog-narrow-2x.png) |
-| `header-light` | `webos-header.png` `webos-header-1.5.png` | 1× | 336x72 | 0.00% | 0.00% | 0.10% | ![](crops/header-light-1x.png) |
-| `header-light` | `webos-header.png` `webos-header-1.5.png` | 1.5× | 504x108 | 0.88% | 0.00% | 0.27% | ![](crops/header-light-1_5x.png) |
+| `header-light` | `webos-header.png` `webos-header-1.5.png` | 1× | 336x72 | 0.00% | 0.00% | 0.09% | ![](crops/header-light-1x.png) |
+| `header-light` | `webos-header.png` `webos-header-1.5.png` | 1.5× | 504x108 | 0.88% | 0.00% | 0.25% | ![](crops/header-light-1_5x.png) |
 | `header-light` | `webos-header.png` `webos-header-1.5.png` | 2× | 672x144 | 0.66% | 0.66% | 0.19% | ![](crops/header-light-2x.png) |
 | `divider-caption` | `webos-divider.png` `webos-divider-1.5.png` | 1× | 336x46 | 0.00% | 0.00% | 0.00% | ![](crops/divider-caption-1x.png) |
 | `divider-caption` | `webos-divider.png` `webos-divider-1.5.png` | 1.5× | 504x69 | 3.28% | 3.28% | 0.52% | ![](crops/divider-caption-1_5x.png) |
@@ -98,8 +103,8 @@ See `../README.md` for what the columns mean.
 | `enyo2-gradient-groupbox` | `gradient.png` | 1× | 256x71 | 0.00% | 0.00% | 0.00% | ![](crops/enyo2-gradient-groupbox-1x.png) |
 | `enyo2-gradient-groupbox` | `gradient.png` | 1.5× | 384x107 | 0.00% | 0.00% | 0.01% | ![](crops/enyo2-gradient-groupbox-1_5x.png) |
 | `enyo2-gradient-groupbox` | `gradient.png` | 2× | 512x142 | 0.00% | 0.00% | 0.00% | ![](crops/enyo2-gradient-groupbox-2x.png) |
-| `enyo2-checkbox` | `checkbox.png` | 1× | 256x64 | 0.69% | 0.47% | 0.19% | ![](crops/enyo2-checkbox-1x.png) |
-| `enyo2-checkbox` | `checkbox.png` | 1.5× | 384x96 | 1.18% | 0.65% | 0.27% | ![](crops/enyo2-checkbox-1_5x.png) |
+| `enyo2-checkbox` | `checkbox.png` | 1× | 256x64 | 0.70% | 0.48% | 0.19% | ![](crops/enyo2-checkbox-1x.png) |
+| `enyo2-checkbox` | `checkbox.png` | 1.5× | 384x96 | 1.18% | 0.66% | 0.27% | ![](crops/enyo2-checkbox-1_5x.png) |
 | `enyo2-checkbox` | `checkbox.png` | 2× | 512x128 | 2.68% | 1.98% | 0.44% | ![](crops/enyo2-checkbox-2x.png) |
 | `enyo2-slider` | `slider-handle.png` | 1× | 316x86 | 0.03% | 0.01% | 0.04% | ![](crops/enyo2-slider-1x.png) |
 | `enyo2-slider` | `slider-handle.png` | 1.5× | 474x129 | 0.33% | 0.22% | 0.10% | ![](crops/enyo2-slider-1_5x.png) |
@@ -117,7 +122,7 @@ See `../README.md` for what the columns mean.
 | `enyo2-tab-close` | `close-inactive.png` | 1.5× | 414x79 | 0.43% | 0.17% | 0.07% | ![](crops/enyo2-tab-close-1_5x.png) |
 | `enyo2-tab-close` | `close-inactive.png` | 2× | 552x105 | 0.45% | 0.19% | 0.08% | ![](crops/enyo2-tab-close-2x.png) |
 | `enyo2-tab-close-hover` | `close-active.png` | 1× | 276x52 | 0.99% | 0.72% | 0.10% | ![](crops/enyo2-tab-close-hover-1x.png) |
-| `enyo2-tab-close-hover` | `close-active.png` | 1.5× | 414x79 | 1.27% | 0.93% | 0.13% | ![](crops/enyo2-tab-close-hover-1_5x.png) |
+| `enyo2-tab-close-hover` | `close-active.png` | 1.5× | 414x79 | 1.28% | 0.94% | 0.13% | ![](crops/enyo2-tab-close-hover-1_5x.png) |
 | `enyo2-tab-close-hover` | `close-active.png` | 2× | 552x105 | 1.41% | 0.99% | 0.15% | ![](crops/enyo2-tab-close-hover-2x.png) |
 | `enyo2-progress-cancel` | `progress-button-cancel.png` | 1× | 316x70 | 0.12% | 0.02% | 0.04% | ![](crops/enyo2-progress-cancel-1x.png) |
 | `enyo2-progress-cancel` | `progress-button-cancel.png` | 1.5× | 474x105 | 0.22% | 0.06% | 0.07% | ![](crops/enyo2-progress-cancel-1_5x.png) |
@@ -126,7 +131,7 @@ See `../README.md` for what the columns mean.
 | `enyo2-progress-cancel-pressed` | `progress-button-cancel.png` | 1.5× | 474x105 | 0.31% | 0.21% | 0.07% | ![](crops/enyo2-progress-cancel-pressed-1_5x.png) |
 | `enyo2-progress-cancel-pressed` | `progress-button-cancel.png` | 2× | 632x140 | 0.34% | 0.22% | 0.07% | ![](crops/enyo2-progress-cancel-pressed-2x.png) |
 | `enyo2-more` | `more.png` | 1× | 256x73 | 0.11% | 0.09% | 0.09% | ![](crops/enyo2-more-1x.png) |
-| `enyo2-more` | `more.png` | 1.5× | 384x110 | 0.25% | 0.12% | 0.11% | ![](crops/enyo2-more-1_5x.png) |
+| `enyo2-more` | `more.png` | 1.5× | 384x110 | 0.26% | 0.12% | 0.11% | ![](crops/enyo2-more-1_5x.png) |
 | `enyo2-more` | `more.png` | 2× | 512x146 | 0.95% | 0.77% | 0.13% | ![](crops/enyo2-more-2x.png) |
 | `enyo2-more-active` | `more.png` | 1× | 256x73 | 0.18% | 0.18% | 0.09% | ![](crops/enyo2-more-active-1x.png) |
 | `enyo2-more-active` | `more.png` | 1.5× | 384x110 | 0.40% | 0.38% | 0.11% | ![](crops/enyo2-more-active-1_5x.png) |
@@ -134,18 +139,21 @@ See `../README.md` for what the columns mean.
 | `enyo2-grabber` | `grabbutton.png` | 1× | 96x59 | 0.00% | 0.00% | 0.01% | ![](crops/enyo2-grabber-1x.png) |
 | `enyo2-grabber` | `grabbutton.png` | 1.5× | 144x89 | 0.00% | 0.00% | 0.02% | ![](crops/enyo2-grabber-1_5x.png) |
 | `enyo2-grabber` | `grabbutton.png` | 2× | 192x118 | 0.00% | 0.00% | 0.05% | ![](crops/enyo2-grabber-2x.png) |
+| `layout-form-controls` |  | 1× | 336x209 | 0.20% | 0.00% | 0.02% | ![](crops/layout-form-controls-1x.png) |
+| `layout-form-controls` |  | 1.5× | 504x313 | 0.14% | 0.07% | 0.02% | ![](crops/layout-form-controls-1_5x.png) |
+| `layout-form-controls` |  | 2× | 672x418 | 0.10% | 0.10% | 0.02% | ![](crops/layout-form-controls-2x.png) |
 | `parts-divider-alpha` | `webos-divider.png` `webos-divider-1.5.png` | 1× | 336x46 | 0.00% | 0.00% | 0.00% | ![](crops/parts-divider-alpha-1x.png) |
-| `parts-divider-alpha` | `webos-divider.png` `webos-divider-1.5.png` | 1.5× | 504x69 | 3.75% | 3.75% | 0.60% | ![](crops/parts-divider-alpha-1_5x.png) |
+| `parts-divider-alpha` | `webos-divider.png` `webos-divider-1.5.png` | 1.5× | 504x69 | 1.25% | 0.00% | 0.45% | ![](crops/parts-divider-alpha-1_5x.png) |
 | `parts-divider-alpha` | `webos-divider.png` `webos-divider-1.5.png` | 2× | 672x92 | 1.88% | 1.88% | 0.52% | ![](crops/parts-divider-alpha-2x.png) |
-| `parts-dividerdrawer-open` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1× | 336x56 | 0.90% | 0.70% | 0.11% | ![](crops/parts-dividerdrawer-open-1x.png) |
-| `parts-dividerdrawer-open` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1.5× | 504x84 | 1.17% | 0.72% | 0.20% | ![](crops/parts-dividerdrawer-open-1_5x.png) |
+| `parts-dividerdrawer-open` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1× | 336x56 | 0.91% | 0.69% | 0.11% | ![](crops/parts-dividerdrawer-open-1x.png) |
+| `parts-dividerdrawer-open` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1.5× | 504x84 | 3.51% | 3.06% | 0.57% | ![](crops/parts-dividerdrawer-open-1_5x.png) |
 | `parts-dividerdrawer-open` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 2× | 672x112 | 2.39% | 2.00% | 0.40% | ![](crops/parts-dividerdrawer-open-2x.png) |
-| `parts-dividerdrawer-closed` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1× | 336x56 | 0.83% | 0.59% | 0.10% | ![](crops/parts-dividerdrawer-closed-1x.png) |
-| `parts-dividerdrawer-closed` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1.5× | 504x84 | 1.20% | 0.74% | 0.22% | ![](crops/parts-dividerdrawer-closed-1_5x.png) |
-| `parts-dividerdrawer-closed` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 2× | 672x112 | 2.44% | 2.05% | 0.42% | ![](crops/parts-dividerdrawer-closed-2x.png) |
-| `parts-arrow-frames` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1× | 336x56 | 3.58% | 2.69% | 0.44% | ![](crops/parts-arrow-frames-1x.png) |
-| `parts-arrow-frames` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1.5× | 504x84 | 5.24% | 3.49% | 0.94% | ![](crops/parts-arrow-frames-1_5x.png) |
-| `parts-arrow-frames` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 2× | 672x112 | 5.46% | 3.90% | 0.95% | ![](crops/parts-arrow-frames-2x.png) |
+| `parts-dividerdrawer-closed` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1× | 336x56 | 0.84% | 0.59% | 0.10% | ![](crops/parts-dividerdrawer-closed-1x.png) |
+| `parts-dividerdrawer-closed` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1.5× | 504x84 | 3.61% | 3.14% | 0.58% | ![](crops/parts-dividerdrawer-closed-1_5x.png) |
+| `parts-dividerdrawer-closed` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 2× | 672x112 | 2.43% | 2.04% | 0.42% | ![](crops/parts-dividerdrawer-closed-2x.png) |
+| `parts-arrow-frames` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1× | 336x56 | 4.82% | 3.94% | 0.96% | ![](crops/parts-arrow-frames-1x.png) |
+| `parts-arrow-frames` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1.5× | 504x84 | 6.35% | 4.56% | 1.26% | ![](crops/parts-arrow-frames-1_5x.png) |
+| `parts-arrow-frames` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 2× | 672x112 | 6.09% | 4.54% | 1.17% | ![](crops/parts-arrow-frames-2x.png) |
 | `parts-toolbar` | `webos-toolbar.png` `webos-toolbar-1.5.png` | 1× | 336x72 | by eye |  |  | ![](crops/parts-toolbar-1x.png) |
 | `parts-toolbar` | `webos-toolbar.png` `webos-toolbar-1.5.png` | 1.5× | 504x108 | by eye |  |  | ![](crops/parts-toolbar-1_5x.png) |
 | `parts-toolbar` | `webos-toolbar.png` `webos-toolbar-1.5.png` | 2× | 672x144 | by eye |  |  | ![](crops/parts-toolbar-2x.png) |

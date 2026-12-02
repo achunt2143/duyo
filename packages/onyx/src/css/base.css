@@ -14,6 +14,24 @@
 	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
 
+/*
+ * Onyx and its webOS parts are sized for the browser's default box model, content-box (a RowGroup caption's fixed
+ * height has its padding added, a toggle's width its border...). Many pages reset every element to border-box with
+ * `* { box-sizing: border-box }` (Remochi's stylesheet does), which made those parts smaller: a labelled RowGroup's
+ * first row rode up into its caption. So Onyx's own elements say content-box themselves. This weighs one class, as
+ * the rules after it do, so the few that want border-box still get it; elements of yours inside Onyx are untouched.
+ * The controls a browser itself draws border-box (buttons, selects, checkboxes...) keep that default.
+ */
+[class^='onyx-'],
+[class*=' onyx-'] {
+	box-sizing: content-box;
+}
+
+:where(button, select, input[type='button' i], input[type='submit' i], input[type='reset' i], input[type='checkbox' i], input[type='radio' i], input[type='color' i])[class^='onyx-'],
+:where(button, select, input[type='button' i], input[type='submit' i], input[type='reset' i], input[type='checkbox' i], input[type='radio' i], input[type='color' i])[class*=' onyx-'] {
+	box-sizing: border-box;
+}
+
 .onyx .onyx-button,
 .onyx label,
 .onyx input {
