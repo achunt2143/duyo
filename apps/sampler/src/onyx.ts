@@ -311,16 +311,13 @@ kind({
         {
           name: 'detailView',
           style: 'width: 280px;',
-          // slid all the way left, it stops 48px short, so the list under it peeks out; the last view has no peekWidth
-          // (0, as in Enyo), so it slides right over both
-          peekWidth: 48,
           components: [
             { kind: 'onyx.Header', content: 'Inbox' },
             {
               fit: true,
               style: 'overflow: auto;',
               components: [
-                { kind: 'onyx.Item', content: 'The middle view peeks out from under the last' },
+                { kind: 'onyx.Item', content: 'Drag this view left and it covers the list' },
                 { kind: 'onyx.Divider', caption: 'EARLIER' },
                 { kind: 'onyx.Item', content: 'A Divider is a caption between two rules' },
               ],
