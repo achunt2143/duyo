@@ -1,31 +1,100 @@
 /*
  * RowGroup: from the Onyx theme of webOS's Enyo 1.0 (enyojs/enyo-1.0, Apache-2.0): Group.css and Item.css.
  *
- * Two changes for a modern engine. The theme gave the frame a border-image and a border-width but no
- * border-style, which old webOS WebKit drew anyway; today a border needs a style (here an invisible
- * one) or its image is not drawn. And sizes are in px, since the theme's rem was against a 20px root.
- * The frame is drawn from an image, so the rows inside pull out over its border (a margin of -12px).
+ * The theme drew the frame from border-images (webos-group-*.png). Here it is drawn, measured from those
+ * sprites: a 1px dark outline round a rounded box (radius 9px) one pixel in from the edge of the border box, a
+ * faint white line inside its top and another just below its bottom. The labelled frame has a translucent dark band
+ * on top (28px) and the body of the frame, with rounded top corners, below it. The frame is drawn by the group's
+ * ::before and ::after, behind its content (z-index -1 in a stacking context of its own), and the border of the
+ * group stays, transparent, so the layout is the sprite's: the rows inside pull out over the border (a margin
+ * of -12px) and the label sits in the band. Sizes are in px, since the theme's rem was against a 20px root.
+ *
+ * The 1x and 1.5x sprites are one drawing here. The outline is a box-shadow, not a border, since a border thinner
+ * than a px is drawn too thick: at 1.5 device pixels per px and more, its width and its distance from the edge
+ * are those of the 1.5x sprites (1 and 2 device pixels), by the two variables. Small differences from the
+ * sprites: the outline is one alpha where the sprites vary a little, and the band has no soft darker edge.
  */
 
 .onyx-rowgroup {
 	border: 14px solid transparent;
-	border-image: url('../images/webos-group-unlabeled.png') 14 fill repeat;
 	margin: 8px 3px;
-}
-
-.onyx-rowgroup-labeled {
-	border-width: 36px 14px 14px 14px;
-	border-image: url('../images/webos-group-labeled.png') 36 14 14 14 fill repeat;
+	position: relative;
+	isolation: isolate;
+	/* the outline's distance from the edge, and its width */
+	--onyx-edge: 1px;
+	--onyx-line: 1px;
 }
 
 @media (min-resolution: 1.5dppx) {
 	.onyx-rowgroup {
-		border-image: url('../images/webos-group-unlabeled-1.5.png') 21 fill stretch;
+		--onyx-edge: 1.3333px;
+		--onyx-line: 0.6667px;
 	}
+}
 
-	.onyx-rowgroup-labeled {
-		border-image: url('../images/webos-group-labeled-1.5.png') 54 21 21 21 fill stretch;
-	}
+/* the outline, round the box inside it: inset 1px at the top and the sides, 2px at the bottom */
+.onyx-rowgroup::before {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	top: calc(var(--onyx-edge) + var(--onyx-line) - 14px);
+	right: calc(var(--onyx-edge) + var(--onyx-line) - 14px);
+	bottom: calc(var(--onyx-line) - 12px);
+	left: calc(var(--onyx-edge) + var(--onyx-line) - 14px);
+	border-radius: calc(9px - var(--onyx-line));
+	box-shadow:
+		0 0 0 var(--onyx-line) rgba(0, 0, 0, 0.46),
+		0 var(--onyx-line) 0 var(--onyx-line) rgba(255, 255, 255, 0.1),
+		inset 0 var(--onyx-line) 0 rgba(255, 255, 255, 0.1);
+	pointer-events: none;
+}
+
+.onyx-rowgroup-labeled {
+	border-width: 36px 14px 14px 14px;
+}
+
+/*
+ * The labelled frame: ::before is the band, a translucent dark fill 28px high whose bottom corners are cut away by
+ * the rounded top corners of the body (the two radial gradients in the mask), and ::after is the outline all round
+ * with the white line along the top of the body.
+ */
+.onyx-rowgroup-labeled::before {
+	top: calc(var(--onyx-edge) + var(--onyx-line) - 36px);
+	bottom: auto;
+	height: 36px;
+	border-radius: 8px 8px 0 0;
+	box-shadow: none;
+	background: rgba(0, 0, 0, 0.25);
+	-webkit-mask:
+		linear-gradient(#000, #000) 0 0 / 100% 27px no-repeat,
+		radial-gradient(circle at 100% 100%, transparent 8.5px, #000 9.5px) 0 27px / 8px 9px no-repeat,
+		radial-gradient(circle at 0 100%, transparent 8.5px, #000 9.5px) 100% 27px / 8px 9px no-repeat;
+	mask:
+		linear-gradient(#000, #000) 0 0 / 100% 27px no-repeat,
+		radial-gradient(circle at 100% 100%, transparent 8.5px, #000 9.5px) 0 27px / 8px 9px no-repeat,
+		radial-gradient(circle at 0 100%, transparent 8.5px, #000 9.5px) 100% 27px / 8px 9px no-repeat;
+}
+
+.onyx-rowgroup-labeled::after {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	top: calc(var(--onyx-edge) + var(--onyx-line) - 36px);
+	right: calc(var(--onyx-edge) + var(--onyx-line) - 14px);
+	bottom: calc(var(--onyx-line) - 12px);
+	left: calc(var(--onyx-edge) + var(--onyx-line) - 14px);
+	border-radius: calc(9px - var(--onyx-line));
+	box-shadow:
+		0 0 0 var(--onyx-line) rgba(0, 0, 0, 0.4),
+		0 var(--onyx-line) 0 var(--onyx-line) rgba(255, 255, 255, 0.1);
+	background-repeat: no-repeat;
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)),
+		radial-gradient(circle at 100% 100%, transparent 8px, rgba(255, 255, 255, 0.1) 8px, rgba(255, 255, 255, 0.1) 9px, transparent 9px),
+		radial-gradient(circle at 0 100%, transparent 8px, rgba(255, 255, 255, 0.1) 8px, rgba(255, 255, 255, 0.1) 9px, transparent 9px);
+	background-size: calc(100% - 16px) var(--onyx-line), 8px 9px, 8px 9px;
+	background-position: 8px 27px, 0 27px, 100% 27px;
+	pointer-events: none;
 }
 
 .onyx-rowgroup-fit {
