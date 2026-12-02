@@ -311,6 +311,8 @@ kind({
         {
           name: 'detailView',
           style: 'width: 280px;',
+          // slid all the way left, it stops 48px short, so the list under it peeks out; the last view has no peekWidth
+          // (0, as in Enyo), so it slides right over both
           peekWidth: 48,
           components: [
             { kind: 'onyx.Header', content: 'Inbox' },
@@ -329,7 +331,6 @@ kind({
         {
           name: 'moreView',
           fit: true,
-          peekWidth: 48,
           components: [
             {
               kind: 'onyx.Header',
