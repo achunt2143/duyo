@@ -80,6 +80,11 @@
 	z-index: 120;
 }
 
+.onyx-floating-layer {
+	/* the wrapper only carries the `onyx` class (font, colour, rules); it draws nothing itself */
+	display: contents;
+}
+
 .onyx-floating {
 	position: fixed;
 }
