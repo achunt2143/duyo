@@ -32,6 +32,21 @@
 }
 
 
+/*
+ * The divider's rule, 4px high: clear, dark blue, light blue, a faint white line. A variable, because the DividerDrawer's
+ * arrow draws its stubs with the very same gradient, so the two meet without a step at every pixel density.
+ */
+:root {
+	--onyx-divider-rule: linear-gradient(to bottom, transparent 0 1px, rgba(73,135,192,1.0000) 1px 2px, rgba(90,166,236,1.0000) 2px 3px, rgba(255,255,255,0.2118) 3px 4px);
+}
+
+@media (min-resolution: 1.5dppx) {
+	/* the 1.5x sprite (6 device px tall, shown at 4px) has its rule one device pixel lower than the 1x one */
+	:root {
+		--onyx-divider-rule: linear-gradient(to bottom, transparent 0 1.3333px, rgb(73,135,192) 1.3333px 2px, rgb(90,166,236) 2px 2.6667px, rgba(255,255,255,0.2118) 2.6667px 3.3333px, transparent 3.3333px);
+	}
+}
+
 /* Divider: a caption between two rules (the second takes whatever room is left) */
 .onyx-divider {
 	display: flex;
@@ -52,19 +67,12 @@
 .onyx-divider-left-cap {
 	min-width: 3px;
 	border-width: 0;
-	background: linear-gradient(to bottom, transparent 0 1px, rgba(73,135,192,1.0000) 1px 2px, rgba(90,166,236,1.0000) 2px 3px, rgba(255,255,255,0.2118) 3px 4px);
+	background: var(--onyx-divider-rule);
 	margin-left: 6px;
 	/* effectively infinity next to the caption's, so this cap takes as much of the room as it can */
 	flex: 1000 1 auto;
 }
 
-
-@media (min-resolution: 1.5dppx) {
-	/* the 1.5x sprite (6 device px tall, shown at 4px) has its rule one device pixel lower than the 1x one */
-	.onyx-divider-left-cap {
-		background: linear-gradient(to bottom, transparent 0 1.3333px, rgb(73,135,192) 1.3333px 2px, rgb(90,166,236) 2px 2.6667px, rgba(255,255,255,0.2118) 2.6667px 3.3333px, transparent 3.3333px);
-	}
-}
 .onyx-divider-icon {
 	margin: 0 6px;
 }

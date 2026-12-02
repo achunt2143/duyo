@@ -134,11 +134,11 @@ See `../README.md` for what the columns mean.
 | `parts-divider-alpha` | `webos-divider.png` `webos-divider-1.5.png` | 1.5× | 504x69 | 3.75% | 3.75% | 0.60% | ![](crops/parts-divider-alpha-1_5x.png) |
 | `parts-divider-alpha` | `webos-divider.png` `webos-divider-1.5.png` | 2× | 672x92 | 1.88% | 1.88% | 0.52% | ![](crops/parts-divider-alpha-2x.png) |
 | `parts-dividerdrawer-open` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1× | 336x56 | 0.90% | 0.70% | 0.11% | ![](crops/parts-dividerdrawer-open-1x.png) |
-| `parts-dividerdrawer-open` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1.5× | 504x84 | 1.28% | 0.83% | 0.23% | ![](crops/parts-dividerdrawer-open-1_5x.png) |
-| `parts-dividerdrawer-open` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 2× | 672x112 | 2.38% | 2.00% | 0.41% | ![](crops/parts-dividerdrawer-open-2x.png) |
-| `parts-dividerdrawer-closed` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1× | 336x56 | 0.83% | 0.60% | 0.10% | ![](crops/parts-dividerdrawer-closed-1x.png) |
-| `parts-dividerdrawer-closed` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1.5× | 504x84 | 1.32% | 0.85% | 0.24% | ![](crops/parts-dividerdrawer-closed-1_5x.png) |
-| `parts-dividerdrawer-closed` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 2× | 672x112 | 2.44% | 2.05% | 0.43% | ![](crops/parts-dividerdrawer-closed-2x.png) |
+| `parts-dividerdrawer-open` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1.5× | 504x84 | 1.17% | 0.72% | 0.20% | ![](crops/parts-dividerdrawer-open-1_5x.png) |
+| `parts-dividerdrawer-open` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 2× | 672x112 | 2.39% | 2.00% | 0.40% | ![](crops/parts-dividerdrawer-open-2x.png) |
+| `parts-dividerdrawer-closed` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1× | 336x56 | 0.83% | 0.59% | 0.10% | ![](crops/parts-dividerdrawer-closed-1x.png) |
+| `parts-dividerdrawer-closed` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1.5× | 504x84 | 1.20% | 0.74% | 0.22% | ![](crops/parts-dividerdrawer-closed-1_5x.png) |
+| `parts-dividerdrawer-closed` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 2× | 672x112 | 2.44% | 2.05% | 0.42% | ![](crops/parts-dividerdrawer-closed-2x.png) |
 | `parts-arrow-frames` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1× | 336x56 | 3.58% | 2.69% | 0.44% | ![](crops/parts-arrow-frames-1x.png) |
 | `parts-arrow-frames` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 1.5× | 504x84 | 5.24% | 3.49% | 0.94% | ![](crops/parts-arrow-frames-1_5x.png) |
 | `parts-arrow-frames` | `webos-divider-arrow.png` `webos-divider-arrow-1.5.png` | 2× | 672x112 | 5.46% | 3.90% | 0.95% | ![](crops/parts-arrow-frames-2x.png) |
