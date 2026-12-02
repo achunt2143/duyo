@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 — 2026-12-01
+
+Release of `@duyojs/duyo` for the Onyx pack (`@duyojs/duyo/onyx`): every Onyx and webOS image is now drawn in
+CSS and SVG (the pack ships no image files), the webOS toaster dialog can be narrower than the screen
+(`--onyx-dialog-max-width`), and fixes to popup fonts, close animations, SlidingPane drags and layout under a
+page-wide `box-sizing` reset. See the repository [CHANGELOG.md](https://github.com/achunt2143/duyo/blob/main/CHANGELOG.md) for full details.
+
 ## 1.2.0 — 2026-11-24
 
 - Version bump for Duyo `1.2.0` (`remochi@^0.6.0`).

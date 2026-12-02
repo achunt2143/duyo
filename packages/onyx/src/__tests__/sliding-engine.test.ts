@@ -160,6 +160,33 @@ describe('SlidingEngine', () => {
       expect(events).toContain('dismiss 1');
     });
 
+    it('a move past the end of its travel takes the view to the end, so the last view closes against the first while held', () => {
+      const { engine, lefts } = pane();
+      engine.select(1, true);
+      // a mouse's moves come far apart: 100px each, with the end of travel, 320px, between two of them
+      engine.dragStart(2, -5, true);
+      for (let dx = -100; dx >= -400; dx -= 100) engine.drag(dx);
+      // still held, the last view sits peekWidth from the left, with no strip of the middle view showing
+      expect(lefts()).toEqual([0, 68, 68]);
+      expect(engine.selected).toBe(2);
+      engine.dragFinish();
+      expect(lefts()).toEqual([0, 68, 68]);
+    });
+
+    it('dragged back right in large moves, each view reaches its place in the row before the next one moves', () => {
+      const { engine, lefts } = pane();
+      engine.select(2, true);
+      engine.dragStart(2, 5, true);
+      // the last view travels 320px back to sit against the middle view
+      for (let dx = 150; dx <= 450; dx += 150) engine.drag(dx);
+      expect(lefts().slice(1)).toEqual([68, 388]);
+      // then the middle view travels 252px back to its place, the last going with it
+      engine.drag(600);
+      engine.drag(750);
+      // the middle view is back in its place, and the last one against it
+      expect(lefts()).toEqual([0, 320, 640]);
+    });
+
     it('goes on to the view before when it reaches the end of its travel', () => {
       const { engine, lefts } = pane();
       engine.select(2, true);

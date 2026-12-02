@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Onyx: sprites vs. drawn</title>
+<style>
+	html, body { margin: 0; height: 100%; font: 13px Arial, Helvetica, sans-serif; }
+	header { display: flex; gap: 16px; align-items: center; padding: 8px 12px; background: #333; color: #fff; }
+	main { display: flex; height: calc(100% - 40px); }
+	section { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+	section h2 { margin: 0; padding: 4px 12px; font-size: 12px; background: #eee; }
+	iframe { flex: 1; border: 0; border-right: 1px solid #ccc; width: 100%; }
+</style>
+</head>
+<body>
+<header>
+	<strong>Onyx: sprites (left) vs. drawn (right)</strong>
+	<label>zoom <select id="zoom"><option>1</option><option>1.5</option><option selected>2</option><option>3</option><option>4</option></select></label>
+	<label>only <input id="only" placeholder="case id, comma separated"></label>
+	<label><input id="paused" type="checkbox"> pause animations</label>
+</header>
+<main>
+	<section><h2>before: sprites (fixtures/before)</h2><iframe id="before"></iframe></section>
+	<section><h2>after: drawn (src/css)</h2><iframe id="after"></iframe></section>
+</main>
+<script>
+	const $ = (id) => document.getElementById(id);
+	function load() {
+		const p = new URLSearchParams({ labels: '1' });
+		if ($('only').value) p.set('only', $('only').value);
+		if ($('paused').checked) p.set('paused', '1');
+		for (const side of ['before', 'after']) $(side).src = `page.html?side=${side}&${p}`;
+	}
+	function zoom() {
+		for (const side of ['before', 'after']) {
+			const d = $(side).contentDocument;
+			if (d && d.body) d.body.style.zoom = $('zoom').value;
+		}
+	}
+	for (const side of ['before', 'after']) {
+		$(side).addEventListener('load', () => {
+			zoom();
+			const other = $(side === 'before' ? 'after' : 'before');
+			$(side).contentWindow.addEventListener('scroll', () => {
+				const w = $(side).contentWindow;
+				other.contentWindow.scrollTo(w.scrollX, w.scrollY);
+			});
+		});
+	}
+	$('zoom').onchange = zoom;
+	$('only').onchange = load;
+	$('paused').onchange = load;
+	load();
+</script>
+</body>
+</html>

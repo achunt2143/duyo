@@ -134,8 +134,10 @@ export function PopupFrame({ binding, classes, place, render, content, fallbackC
     ...(placement ? (placement.classes ?? []) : fallbackClasses),
   ]);
   const body = content ?? inner(binding);
+  // Duyo draws a hidden component with display: none, which would cut the exit animation short
+  const { display: _hidden, ...shown } = (attributes.style ?? {}) as CSSProperties;
   const popup = (
-    <div {...attributes} ref={element} style={{ ...attributes.style, ...placement?.style }}>
+    <div {...attributes} ref={element} style={{ ...(showing ? attributes.style : shown), ...placement?.style }}>
       {render ? render(body, placement) : body}
     </div>
   );
@@ -152,7 +154,8 @@ export function PopupFrame({ binding, classes, place, render, content, fallbackC
   ) : (
     popup
   );
-  return floating ? createPortal(tree, document.body) : tree;
+  // `onyx` styles only what is under it, and <body> may not carry it, so a portalled popup brings its own
+  return floating ? createPortal(<div className="onyx onyx-floating-layer">{tree}</div>, document.body) : tree;
 }
 
 // ---------------------------------------------------------------------------

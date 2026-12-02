@@ -2,9 +2,12 @@
  * Toaster, Dialog, DialogPrompt and ModalDialog: from the Onyx theme of webOS's Enyo 1.0 (enyojs/enyo-1.0, Apache-2.0):
  * Toaster.css, Dialog.css, DialogPrompt.css and ModalDialog.css, and Scrim.css for the fade of the scrim.
  *
- * Their frames are drawn from border-images, which get an invisible border-style, as elsewhere. The toaster's slide
- * is Enyo's Animator (350ms, cubic ease-out) written as a CSS animation, and a popup that is hidden stays for as
- * long as it takes, with the class onyx-leaving.
+ * Their frames were border-images (webos-toaster-dialog.png, webos-dialog.png and webos-dialog-group-*.png). They
+ * are drawn here, measured from those sprites, by the ::before (and for a labelled group ::after) of the box, behind
+ * its content (z-index -1; the boxes are positioned and have a stacking context). The box keeps its transparent
+ * border, so the layout is the sprite's. One drawing does for the 1x and the 1.5x sprites, so there are no
+ * media queries for them. The toaster's slide is Enyo's Animator (350ms, cubic ease-out) written as a CSS
+ * animation, and a popup that is hidden stays for as long as it takes, with the class onyx-leaving.
  */
 
 .onyx-toaster {
@@ -81,20 +84,56 @@
 	animation-name: onyx-fade-out;
 }
 
+/*
+ * Full width by default, as on webOS. --onyx-dialog-max-width (none) makes it narrower, centred on its edge; its sides
+ * are drawn finished either way (see below), so a narrower dialog looks as intended.
+ */
 .onyx-dialog {
 	left: 0;
 	right: 0;
 	bottom: 0;
+	max-width: var(--onyx-dialog-max-width);
+	margin: 0 auto;
 	border: 32px solid transparent;
 	border-width: 32px 24px 32px 24px;
-	border-image: url('../images/webos-toaster-dialog.png') 32 24 32 24 fill stretch;
 }
 
-/* the 1.5x one is in the theme, but under a class that no kind has, so there it is never drawn */
-@media (min-resolution: 1.5dppx) {
-	.onyx-dialog {
-		border-image: url('../images/webos-toaster-dialog-1.5.png') 48 36 48 36 fill stretch;
-	}
+/*
+ * The toaster dialog's face: it fills the box but for the first 9px, where the shadow is, and has rounded top
+ * corners (22px) and a light gradient that darkens towards the bottom. In the sprite the top 32px and the bottom
+ * 32px are as they are and the part between is stretched, as the gradient's stops are.
+ */
+.onyx-dialog::before {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	top: -23px;
+	right: -24px;
+	bottom: -32px;
+	left: -24px;
+	border-radius: 22px 22px 0 0;
+	background: linear-gradient(
+		rgb(238 238 238 / 0.95) 19px,
+		rgb(237 237 237 / 0.95) 23px,
+		rgb(225 225 225 / 0.95) calc(23px + (100% - 55px) / 2),
+		rgb(195 195 195 / 0.95) calc(100% - 32px),
+		rgb(167 167 167 / 0.95)
+	);
+	box-shadow:
+		0 0 0 1px rgba(0, 0, 0, 0.17),
+		0 0 9px rgba(0, 0, 0, 0.28),
+		inset 0 1px 0 rgba(255, 255, 255, 0.5),
+		inset 0 2px 4px rgba(0, 0, 0, 0.14),
+		inset 3px 0 3px -2px rgba(0, 0, 0, 0.1),
+		inset -3px 0 3px -2px rgba(0, 0, 0, 0.1);
+	/*
+	 * The sprite cut the outline and the shadow off at the sides as well as below, which nobody saw on webOS because the
+	 * dialog was always as wide as the screen, but it leaves a narrower one with bare sides and a shadow that stops in a
+	 * hard line at its corners. Here only the bottom, where the dialog meets the edge it slid in from, is cut: the
+	 * outline runs down the sides and the shadow wraps round the corners. At full width the sides are off the screen.
+	 */
+	clip-path: inset(-9px -9px 0);
+	pointer-events: none;
 }
 
 .onyx-dialog-inner {
@@ -141,8 +180,27 @@
 	width: 320px;
 	border: 24px solid transparent;
 	border-width: 42px 24px 24px;
-	border-image: url('../images/webos-dialog.png') 42 24 24 24 fill stretch;
 	animation: onyx-fade-in 0.5s both;
+}
+
+/*
+ * The dialog's face is 10px in from the box, with a drop shadow in that space, a light gradient on the top 40px
+ * and square-ish corners (10px).
+ */
+.onyx-modaldialog::before {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	top: -32px;
+	right: -14px;
+	bottom: -14px;
+	left: -14px;
+	border-radius: 10px;
+	background: linear-gradient(#f4f4f4, #f0f0f0 3px, #cecece 39px, #ccc 42px);
+	box-shadow:
+		0 2px 8px rgba(0, 0, 0, 0.6),
+		inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+	pointer-events: none;
 }
 
 .onyx-modaldialog.onyx-leaving {
@@ -159,28 +217,54 @@
 	text-align: center;
 }
 
-/* a RowGroup in a dialog has the dialog's own frame */
+/*
+ * A RowGroup in a dialog has the dialog's own frame: the same box as the group's (see rowgroup.css), but filled
+ * light grey with a soft shade inside its top and left and a lighter one inside its bottom and right, and a grey
+ * outline. In the labelled one the band is as the group's, with its own darker edge, and the body below it, whose
+ * top corners are cut out of the band, has the grey outline.
+ */
 .onyx-modaldialog-container .onyx-rowgroup {
-	border-width: 14px;
-	border-image: url('../images/webos-dialog-group-unlabeled.png') 14 14 fill repeat;
 	margin: 8px 0;
 }
 
-.onyx-modaldialog-container .onyx-rowgroup.onyx-rowgroup-labeled {
-	border-width: 36px 14px 14px 14px;
-	border-image: url('../images/webos-dialog-group-labeled.png') 36 14 14 14 fill repeat;
+.onyx-modaldialog-container .onyx-rowgroup::before {
+	background: #eee;
+	box-shadow:
+		0 0 0 var(--onyx-line) rgba(144, 144, 144, 0.9),
+		0 var(--onyx-line) 0 var(--onyx-line) rgba(255, 255, 255, 0.08),
+		inset 1px 1px 2px rgba(0, 0, 0, 0.12),
+		inset -1px -1px 1px rgba(255, 255, 255, 0.4);
 }
 
-@media (min-resolution: 1.5dppx) {
-	.onyx-modaldialog {
-		border-image: url('../images/webos-dialog-1.5.png') 63 36 36 36 fill stretch;
-	}
+.onyx-modaldialog-container .onyx-rowgroup.onyx-rowgroup-labeled::before {
+	top: calc(var(--onyx-edge) - 36px);
+	right: calc(var(--onyx-edge) - 14px);
+	left: calc(var(--onyx-edge) - 14px);
+	height: 37px;
+	border-radius: 9px 9px 0 0;
+	background: rgba(0, 0, 0, 0.25);
+	box-shadow:
+		inset 0 0 0 var(--onyx-line) rgba(0, 0, 0, 0.12),
+		inset 0 var(--onyx-line) 0 rgba(0, 0, 0, 0.12);
+	-webkit-mask:
+		linear-gradient(#000, #000) 0 0 / 100% 28px no-repeat,
+		radial-gradient(circle at 100% 100%, transparent 8.5px, #000 9.5px) 0 27px / 9px 9px no-repeat,
+		radial-gradient(circle at 0 100%, transparent 8.5px, #000 9.5px) 100% 27px / 9px 9px no-repeat;
+	mask:
+		linear-gradient(#000, #000) 0 0 / 100% 28px no-repeat,
+		radial-gradient(circle at 100% 100%, transparent 8.5px, #000 9.5px) 0 27px / 9px 9px no-repeat,
+		radial-gradient(circle at 0 100%, transparent 8.5px, #000 9.5px) 100% 27px / 9px 9px no-repeat;
+}
 
-	.onyx-modaldialog-container .onyx-rowgroup {
-		border-image: url('../images/webos-dialog-group-unlabeled-1.5.png') 21 fill stretch;
-	}
-
-	.onyx-modaldialog-container .onyx-rowgroup.onyx-rowgroup-labeled {
-		border-image: url('../images/webos-dialog-group-labeled-1.5.png') 54 21 21 21 fill stretch;
-	}
+.onyx-modaldialog-container .onyx-rowgroup.onyx-rowgroup-labeled::after {
+	top: calc(28px + var(--onyx-line) - 36px);
+	border-radius: calc(9px - var(--onyx-line));
+	background: #eee;
+	box-shadow:
+		0 0 0 var(--onyx-line) rgba(100, 100, 100, 0.8),
+		0 var(--onyx-line) 0 var(--onyx-line) rgba(255, 255, 255, 0.1),
+		inset 0 2px 3px rgba(0, 0, 0, 0.09),
+		inset 0 -1px 4px rgba(255, 255, 255, 0.4);
+	/* the body's outline is not drawn along its top, where the band is */
+	clip-path: inset(0 -3px -3px);
 }

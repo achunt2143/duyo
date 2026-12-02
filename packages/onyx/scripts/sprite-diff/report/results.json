@@ -1,0 +1,2054 @@
+[
+  {
+    "id": "rowgroup-unlabeled",
+    "sprites": [
+      "webos-group-unlabeled.png",
+      "webos-group-unlabeled-1.5.png"
+    ],
+    "scale": 1,
+    "size": "316x163",
+    "sizeMatch": true,
+    "mismatch": 0.00036887473790479146,
+    "shape": 0.000019414459889725867,
+    "mean": 0.00029479524977654335,
+    "scored": true,
+    "note": "",
+    "crop": "crops/rowgroup-unlabeled-1x.png"
+  },
+  {
+    "id": "rowgroup-unlabeled",
+    "sprites": [
+      "webos-group-unlabeled.png",
+      "webos-group-unlabeled-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "474x245",
+    "sizeMatch": true,
+    "mismatch": 0.007896323086196503,
+    "shape": 0.00756049255145096,
+    "mean": 0.0016876624067348458,
+    "scored": true,
+    "note": "",
+    "crop": "crops/rowgroup-unlabeled-1_5x.png"
+  },
+  {
+    "id": "rowgroup-unlabeled",
+    "sprites": [
+      "webos-group-unlabeled.png",
+      "webos-group-unlabeled-1.5.png"
+    ],
+    "scale": 2,
+    "size": "632x326",
+    "sizeMatch": true,
+    "mismatch": 0.008309388832802671,
+    "shape": 0.0050914421060806085,
+    "mean": 0.0023690209173674905,
+    "scored": true,
+    "note": "",
+    "crop": "crops/rowgroup-unlabeled-2x.png"
+  },
+  {
+    "id": "rowgroup-labeled",
+    "sprites": [
+      "webos-group-labeled.png",
+      "webos-group-labeled-1.5.png"
+    ],
+    "scale": 1,
+    "size": "316x189",
+    "sizeMatch": true,
+    "mismatch": 0.00565936641886009,
+    "shape": 0.00013394950103810864,
+    "mean": 0.0012118490152741828,
+    "scored": true,
+    "note": "",
+    "crop": "crops/rowgroup-labeled-1x.png"
+  },
+  {
+    "id": "rowgroup-labeled",
+    "sprites": [
+      "webos-group-labeled.png",
+      "webos-group-labeled-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "474x284",
+    "sizeMatch": true,
+    "mismatch": 0.02042847804124324,
+    "shape": 0.018913056397456468,
+    "mean": 0.004370805789481657,
+    "scored": true,
+    "note": "",
+    "crop": "crops/rowgroup-labeled-1_5x.png"
+  },
+  {
+    "id": "rowgroup-labeled",
+    "sprites": [
+      "webos-group-labeled.png",
+      "webos-group-labeled-1.5.png"
+    ],
+    "scale": 2,
+    "size": "632x378",
+    "sizeMatch": true,
+    "mismatch": 0.015412564463197375,
+    "shape": 0.012381957002210167,
+    "mean": 0.003951444619104088,
+    "scored": true,
+    "note": "",
+    "crop": "crops/rowgroup-labeled-2x.png"
+  },
+  {
+    "id": "dialog-group-unlabeled",
+    "sprites": [
+      "webos-dialog-group-unlabeled.png",
+      "webos-dialog-group-unlabeled-1.5.png"
+    ],
+    "scale": 1,
+    "size": "316x94",
+    "sizeMatch": true,
+    "mismatch": 0.00013466199838405601,
+    "shape": 0,
+    "mean": 0.0004690726277044618,
+    "scored": true,
+    "note": "",
+    "crop": "crops/dialog-group-unlabeled-1x.png"
+  },
+  {
+    "id": "dialog-group-unlabeled",
+    "sprites": [
+      "webos-dialog-group-unlabeled.png",
+      "webos-dialog-group-unlabeled-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "474x141",
+    "sizeMatch": true,
+    "mismatch": 0.018598318221264627,
+    "shape": 0.014663195379597212,
+    "mean": 0.0038707549932023564,
+    "scored": true,
+    "note": "",
+    "crop": "crops/dialog-group-unlabeled-1_5x.png"
+  },
+  {
+    "id": "dialog-group-unlabeled",
+    "sprites": [
+      "webos-dialog-group-unlabeled.png",
+      "webos-dialog-group-unlabeled-1.5.png"
+    ],
+    "scale": 2,
+    "size": "632x188",
+    "sizeMatch": true,
+    "mismatch": 0.016571842176137892,
+    "shape": 0.01232998922704013,
+    "mean": 0.0033462516436685097,
+    "scored": true,
+    "note": "",
+    "crop": "crops/dialog-group-unlabeled-2x.png"
+  },
+  {
+    "id": "dialog-group-labeled",
+    "sprites": [
+      "webos-dialog-group-labeled.png",
+      "webos-dialog-group-labeled-1.5.png"
+    ],
+    "scale": 1,
+    "size": "316x120",
+    "sizeMatch": true,
+    "mismatch": 0.0013185654008438818,
+    "shape": 0.0003691983122362869,
+    "mean": 0.0022701042442293375,
+    "scored": true,
+    "note": "",
+    "crop": "crops/dialog-group-labeled-1x.png"
+  },
+  {
+    "id": "dialog-group-labeled",
+    "sprites": [
+      "webos-dialog-group-labeled.png",
+      "webos-dialog-group-labeled-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "474x180",
+    "sizeMatch": true,
+    "mismatch": 0.02811767463666198,
+    "shape": 0.021472105016408814,
+    "mean": 0.007537574804886793,
+    "scored": true,
+    "note": "",
+    "crop": "crops/dialog-group-labeled-1_5x.png"
+  },
+  {
+    "id": "dialog-group-labeled",
+    "sprites": [
+      "webos-dialog-group-labeled.png",
+      "webos-dialog-group-labeled-1.5.png"
+    ],
+    "scale": 2,
+    "size": "632x240",
+    "sizeMatch": true,
+    "mismatch": 0.018005010548523208,
+    "shape": 0.00948707805907173,
+    "mean": 0.006803487217671879,
+    "scored": true,
+    "note": "",
+    "crop": "crops/dialog-group-labeled-2x.png"
+  },
+  {
+    "id": "dialog-modal",
+    "sprites": [
+      "webos-dialog.png",
+      "webos-dialog-1.5.png"
+    ],
+    "scale": 1,
+    "size": "376x121",
+    "sizeMatch": true,
+    "mismatch": 0.0027474942852118867,
+    "shape": 0.0007473184455776332,
+    "mean": 0.002880954269053029,
+    "scored": true,
+    "note": "",
+    "crop": "crops/dialog-modal-1x.png"
+  },
+  {
+    "id": "dialog-modal",
+    "sprites": [
+      "webos-dialog.png",
+      "webos-dialog-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "564x182",
+    "sizeMatch": true,
+    "mismatch": 0.004822305354220248,
+    "shape": 0.004569012547735952,
+    "mean": 0.003124657755446241,
+    "scored": true,
+    "note": "",
+    "crop": "crops/dialog-modal-1_5x.png"
+  },
+  {
+    "id": "dialog-modal",
+    "sprites": [
+      "webos-dialog.png",
+      "webos-dialog-1.5.png"
+    ],
+    "scale": 2,
+    "size": "752x242",
+    "sizeMatch": true,
+    "mismatch": 0.013962765957446808,
+    "shape": 0.010742702655178477,
+    "mean": 0.003465046413618492,
+    "scored": true,
+    "note": "",
+    "crop": "crops/dialog-modal-2x.png"
+  },
+  {
+    "id": "dialog-modal-group",
+    "sprites": [
+      "webos-dialog.png",
+      "webos-dialog-1.5.png",
+      "webos-dialog-group-labeled.png",
+      "webos-dialog-group-labeled-1.5.png"
+    ],
+    "scale": 1,
+    "size": "376x243",
+    "sizeMatch": true,
+    "mismatch": 0.0020138341651344017,
+    "shape": 0.0005362927939760091,
+    "mean": 0.003497684863280747,
+    "scored": true,
+    "note": "",
+    "crop": "crops/dialog-modal-group-1x.png"
+  },
+  {
+    "id": "dialog-modal-group",
+    "sprites": [
+      "webos-dialog.png",
+      "webos-dialog-1.5.png",
+      "webos-dialog-group-labeled.png",
+      "webos-dialog-group-labeled-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "564x365",
+    "sizeMatch": true,
+    "mismatch": 0.017774215486252794,
+    "shape": 0.012294763431458272,
+    "mean": 0.005896665606234074,
+    "scored": true,
+    "note": "",
+    "crop": "crops/dialog-modal-group-1_5x.png"
+  },
+  {
+    "id": "dialog-modal-group",
+    "sprites": [
+      "webos-dialog.png",
+      "webos-dialog-1.5.png",
+      "webos-dialog-group-labeled.png",
+      "webos-dialog-group-labeled-1.5.png"
+    ],
+    "scale": 2,
+    "size": "752x486",
+    "sizeMatch": true,
+    "mismatch": 0.019861986691182908,
+    "shape": 0.010605463619648018,
+    "mean": 0.005694986674586946,
+    "scored": true,
+    "note": "",
+    "crop": "crops/dialog-modal-group-2x.png"
+  },
+  {
+    "id": "toaster-dialog-prompt",
+    "sprites": [
+      "webos-toaster-dialog.png",
+      "webos-toaster-dialog-1.5.png"
+    ],
+    "scale": 1,
+    "size": "336x246",
+    "sizeMatch": true,
+    "mismatch": 0.007863917924893535,
+    "shape": 0.00024196670538133953,
+    "mean": 0.0036489528060546714,
+    "scored": true,
+    "note": "",
+    "crop": "crops/toaster-dialog-prompt-1x.png"
+  },
+  {
+    "id": "toaster-dialog-prompt",
+    "sprites": [
+      "webos-toaster-dialog.png",
+      "webos-toaster-dialog-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "504x369",
+    "sizeMatch": true,
+    "mismatch": 0.022239428743493782,
+    "shape": 0.01716888200628038,
+    "mean": 0.008415570383528298,
+    "scored": true,
+    "note": "",
+    "crop": "crops/toaster-dialog-prompt-1_5x.png"
+  },
+  {
+    "id": "toaster-dialog-prompt",
+    "sprites": [
+      "webos-toaster-dialog.png",
+      "webos-toaster-dialog-1.5.png"
+    ],
+    "scale": 2,
+    "size": "672x492",
+    "sizeMatch": true,
+    "mismatch": 0.018734272164150214,
+    "shape": 0.018368297522260938,
+    "mean": 0.008618458675249685,
+    "scored": true,
+    "note": "",
+    "crop": "crops/toaster-dialog-prompt-2x.png"
+  },
+  {
+    "id": "toaster-dialog-plain",
+    "sprites": [
+      "webos-toaster-dialog.png",
+      "webos-toaster-dialog-1.5.png"
+    ],
+    "scale": 1,
+    "size": "336x136",
+    "sizeMatch": true,
+    "mismatch": 0.0012473739495798318,
+    "shape": 0.0003939075630252101,
+    "mean": 0.003184815592903828,
+    "scored": true,
+    "note": "",
+    "crop": "crops/toaster-dialog-plain-1x.png"
+  },
+  {
+    "id": "toaster-dialog-plain",
+    "sprites": [
+      "webos-toaster-dialog.png",
+      "webos-toaster-dialog-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "504x204",
+    "sizeMatch": true,
+    "mismatch": 0.018917289137877373,
+    "shape": 0.017526455026455025,
+    "mean": 0.006615511128198556,
+    "scored": true,
+    "note": "",
+    "crop": "crops/toaster-dialog-plain-1_5x.png"
+  },
+  {
+    "id": "toaster-dialog-plain",
+    "sprites": [
+      "webos-toaster-dialog.png",
+      "webos-toaster-dialog-1.5.png"
+    ],
+    "scale": 2,
+    "size": "672x272",
+    "sizeMatch": true,
+    "mismatch": 0.014186143207282913,
+    "shape": 0.01329985119047619,
+    "mean": 0.006198830635195255,
+    "scored": true,
+    "note": "",
+    "crop": "crops/toaster-dialog-plain-2x.png"
+  },
+  {
+    "id": "toaster-dialog-narrow",
+    "sprites": [
+      "webos-toaster-dialog.png"
+    ],
+    "scale": 1,
+    "size": "436x246",
+    "sizeMatch": true,
+    "mismatch": 0.23841090475124935,
+    "shape": 0.2299265309166853,
+    "mean": 0.07185615650004315,
+    "scored": false,
+    "note": "",
+    "crop": "crops/toaster-dialog-narrow-1x.png"
+  },
+  {
+    "id": "toaster-dialog-narrow",
+    "sprites": [
+      "webos-toaster-dialog.png"
+    ],
+    "scale": 1.5,
+    "size": "654x369",
+    "sizeMatch": true,
+    "mismatch": 0.2463058269726428,
+    "shape": 0.24047968308429263,
+    "mean": 0.07544159477492518,
+    "scored": false,
+    "note": "",
+    "crop": "crops/toaster-dialog-narrow-1_5x.png"
+  },
+  {
+    "id": "toaster-dialog-narrow",
+    "sprites": [
+      "webos-toaster-dialog.png"
+    ],
+    "scale": 2,
+    "size": "872x492",
+    "sizeMatch": true,
+    "mismatch": 0.24114501752815692,
+    "shape": 0.23931528306108749,
+    "mean": 0.07558513416803533,
+    "scored": false,
+    "note": "",
+    "crop": "crops/toaster-dialog-narrow-2x.png"
+  },
+  {
+    "id": "header-light",
+    "sprites": [
+      "webos-header.png",
+      "webos-header-1.5.png"
+    ],
+    "scale": 1,
+    "size": "336x72",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.0009465128644050212,
+    "scored": true,
+    "note": "",
+    "crop": "crops/header-light-1x.png"
+  },
+  {
+    "id": "header-light",
+    "sprites": [
+      "webos-header.png",
+      "webos-header-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "504x108",
+    "sizeMatch": true,
+    "mismatch": 0.008818342151675485,
+    "shape": 0,
+    "mean": 0.002462147410404491,
+    "scored": true,
+    "note": "",
+    "crop": "crops/header-light-1_5x.png"
+  },
+  {
+    "id": "header-light",
+    "sprites": [
+      "webos-header.png",
+      "webos-header-1.5.png"
+    ],
+    "scale": 2,
+    "size": "672x144",
+    "sizeMatch": true,
+    "mismatch": 0.006613756613756613,
+    "shape": 0.006613756613756613,
+    "mean": 0.0018841371425113256,
+    "scored": true,
+    "note": "",
+    "crop": "crops/header-light-2x.png"
+  },
+  {
+    "id": "divider-caption",
+    "sprites": [
+      "webos-divider.png",
+      "webos-divider-1.5.png"
+    ],
+    "scale": 1,
+    "size": "336x46",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0,
+    "scored": true,
+    "note": "",
+    "crop": "crops/divider-caption-1x.png"
+  },
+  {
+    "id": "divider-caption",
+    "sprites": [
+      "webos-divider.png",
+      "webos-divider-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "504x69",
+    "sizeMatch": true,
+    "mismatch": 0.03275247296986428,
+    "shape": 0.03275247296986428,
+    "mean": 0.005221052457483262,
+    "scored": true,
+    "note": "",
+    "crop": "crops/divider-caption-1_5x.png"
+  },
+  {
+    "id": "divider-caption",
+    "sprites": [
+      "webos-divider.png",
+      "webos-divider-1.5.png"
+    ],
+    "scale": 2,
+    "size": "672x92",
+    "sizeMatch": true,
+    "mismatch": 0.01636904761904762,
+    "shape": 0.01636904761904762,
+    "mean": 0.0028030656707127297,
+    "scored": true,
+    "note": "",
+    "crop": "crops/divider-caption-2x.png"
+  },
+  {
+    "id": "shadow-view",
+    "sprites": [
+      "webos-sliding-shadow.png",
+      "webos-sliding-shadow-1.5.png"
+    ],
+    "scale": 1,
+    "size": "136x76",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.00004552904753232562,
+    "scored": true,
+    "note": "",
+    "crop": "crops/shadow-view-1x.png"
+  },
+  {
+    "id": "shadow-view",
+    "sprites": [
+      "webos-sliding-shadow.png",
+      "webos-sliding-shadow-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "204x114",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.0021398652340193043,
+    "scored": true,
+    "note": "",
+    "crop": "crops/shadow-view-1_5x.png"
+  },
+  {
+    "id": "shadow-view",
+    "sprites": [
+      "webos-sliding-shadow.png",
+      "webos-sliding-shadow-1.5.png"
+    ],
+    "scale": 2,
+    "size": "272x152",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.0024387444606325504,
+    "scored": true,
+    "note": "",
+    "crop": "crops/shadow-view-2x.png"
+  },
+  {
+    "id": "grab-bare",
+    "sprites": [
+      "webos-grabbutton.png",
+      "webos-grabbutton-1.5.png"
+    ],
+    "scale": 1,
+    "size": "96x76",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.0001564112487100103,
+    "scored": true,
+    "note": "",
+    "crop": "crops/grab-bare-1x.png"
+  },
+  {
+    "id": "grab-bare",
+    "sprites": [
+      "webos-grabbutton.png",
+      "webos-grabbutton-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "144x114",
+    "sizeMatch": true,
+    "mismatch": 0.010599415204678362,
+    "shape": 0.004812378167641325,
+    "mean": 0.0026358789129686962,
+    "scored": true,
+    "note": "",
+    "crop": "crops/grab-bare-1_5x.png"
+  },
+  {
+    "id": "grab-bare",
+    "sprites": [
+      "webos-grabbutton.png",
+      "webos-grabbutton-1.5.png"
+    ],
+    "scale": 2,
+    "size": "192x152",
+    "sizeMatch": true,
+    "mismatch": 0.011753015350877192,
+    "shape": 0.007709703947368421,
+    "mean": 0.0029284109477124183,
+    "scored": true,
+    "note": "",
+    "crop": "crops/grab-bare-2x.png"
+  },
+  {
+    "id": "grab-toolbar",
+    "sprites": [
+      "webos-grabbutton.png",
+      "webos-grabbutton-1.5.png"
+    ],
+    "scale": 1,
+    "size": "336x70",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.00042300253434707214,
+    "scored": true,
+    "note": "",
+    "crop": "crops/grab-toolbar-1x.png"
+  },
+  {
+    "id": "grab-toolbar",
+    "sprites": [
+      "webos-grabbutton.png",
+      "webos-grabbutton-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "504x105",
+    "sizeMatch": true,
+    "mismatch": 0.003552532123960695,
+    "shape": 0,
+    "mean": 0.0009921746476368326,
+    "scored": true,
+    "note": "",
+    "crop": "crops/grab-toolbar-1_5x.png"
+  },
+  {
+    "id": "grab-toolbar",
+    "sprites": [
+      "webos-grabbutton.png",
+      "webos-grabbutton-1.5.png"
+    ],
+    "scale": 2,
+    "size": "672x140",
+    "sizeMatch": true,
+    "mismatch": 0.0033482142857142855,
+    "shape": 0.0007015306122448979,
+    "mean": 0.0009039865946378552,
+    "scored": true,
+    "note": "",
+    "crop": "crops/grab-toolbar-2x.png"
+  },
+  {
+    "id": "enyo2-gradient-button",
+    "sprites": [
+      "gradient.png"
+    ],
+    "scale": 1,
+    "size": "256x96",
+    "sizeMatch": true,
+    "mismatch": 0.012776692708333334,
+    "shape": 0.006673177083333333,
+    "mean": 0.0017281858489923748,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-button-1x.png"
+  },
+  {
+    "id": "enyo2-gradient-button",
+    "sprites": [
+      "gradient.png"
+    ],
+    "scale": 1.5,
+    "size": "384x144",
+    "sizeMatch": true,
+    "mismatch": 0.008011429398148149,
+    "shape": 0.003978587962962963,
+    "mean": 0.001401772611050593,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-button-1_5x.png"
+  },
+  {
+    "id": "enyo2-gradient-button",
+    "sprites": [
+      "gradient.png"
+    ],
+    "scale": 2,
+    "size": "512x192",
+    "sizeMatch": true,
+    "mismatch": 0.008219401041666666,
+    "shape": 0.006154378255208333,
+    "mean": 0.001206647752416939,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-button-2x.png"
+  },
+  {
+    "id": "enyo2-gradient-button-pressed",
+    "sprites": [
+      "gradient-invert.png"
+    ],
+    "scale": 1,
+    "size": "256x64",
+    "sizeMatch": true,
+    "mismatch": 0.01043701171875,
+    "shape": 0.00994873046875,
+    "mean": 0.0013425340839460784,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-button-pressed-1x.png"
+  },
+  {
+    "id": "enyo2-gradient-button-pressed",
+    "sprites": [
+      "gradient-invert.png"
+    ],
+    "scale": 1.5,
+    "size": "384x96",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.0011686481594952796,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-button-pressed-1_5x.png"
+  },
+  {
+    "id": "enyo2-gradient-button-pressed",
+    "sprites": [
+      "gradient-invert.png"
+    ],
+    "scale": 2,
+    "size": "512x128",
+    "sizeMatch": true,
+    "mismatch": 0.005401611328125,
+    "shape": 0.005218505859375,
+    "mean": 0.0011403800615298202,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-button-pressed-2x.png"
+  },
+  {
+    "id": "enyo2-gradient-button-tall",
+    "sprites": [
+      "gradient.png"
+    ],
+    "scale": 1,
+    "size": "256x122",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.0003573090780027858,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-button-tall-1x.png"
+  },
+  {
+    "id": "enyo2-gradient-button-tall",
+    "sprites": [
+      "gradient.png"
+    ],
+    "scale": 1.5,
+    "size": "384x183",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.0004927631343976571,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-button-tall-1_5x.png"
+  },
+  {
+    "id": "enyo2-gradient-button-tall",
+    "sprites": [
+      "gradient.png"
+    ],
+    "scale": 2,
+    "size": "512x244",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.00034191720574841956,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-button-tall-2x.png"
+  },
+  {
+    "id": "enyo2-gradient-toolbar",
+    "sprites": [
+      "gradient.png"
+    ],
+    "scale": 1,
+    "size": "336x73",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.0006548738216747887,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-toolbar-1x.png"
+  },
+  {
+    "id": "enyo2-gradient-toolbar",
+    "sprites": [
+      "gradient.png"
+    ],
+    "scale": 1.5,
+    "size": "504x110",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.0007196616020145432,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-toolbar-1_5x.png"
+  },
+  {
+    "id": "enyo2-gradient-toolbar",
+    "sprites": [
+      "gradient.png"
+    ],
+    "scale": 2,
+    "size": "672x146",
+    "sizeMatch": true,
+    "mismatch": 0.00648238747553816,
+    "shape": 0.00648238747553816,
+    "mean": 0.000748524295562974,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-toolbar-2x.png"
+  },
+  {
+    "id": "enyo2-gradient-popup",
+    "sprites": [
+      "gradient.png"
+    ],
+    "scale": 1,
+    "size": "256x150",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-popup-1x.png"
+  },
+  {
+    "id": "enyo2-gradient-popup",
+    "sprites": [
+      "gradient.png"
+    ],
+    "scale": 1.5,
+    "size": "384x225",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.00003258896151053014,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-popup-1_5x.png"
+  },
+  {
+    "id": "enyo2-gradient-popup",
+    "sprites": [
+      "gradient.png"
+    ],
+    "scale": 2,
+    "size": "512x300",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.00010970690359477124,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-popup-2x.png"
+  },
+  {
+    "id": "enyo2-gradient-radiobutton",
+    "sprites": [
+      "gradient.png",
+      "gradient-invert.png"
+    ],
+    "scale": 1,
+    "size": "336x68",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.00008610470331923618,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-radiobutton-1x.png"
+  },
+  {
+    "id": "enyo2-gradient-radiobutton",
+    "sprites": [
+      "gradient.png",
+      "gradient-invert.png"
+    ],
+    "scale": 1.5,
+    "size": "504x102",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.00023363012597922247,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-radiobutton-1_5x.png"
+  },
+  {
+    "id": "enyo2-gradient-radiobutton",
+    "sprites": [
+      "gradient.png",
+      "gradient-invert.png"
+    ],
+    "scale": 2,
+    "size": "672x136",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.00025941544918621045,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-radiobutton-2x.png"
+  },
+  {
+    "id": "enyo2-gradient-togglebutton",
+    "sprites": [
+      "gradient.png",
+      "gradient-invert.png"
+    ],
+    "scale": 1,
+    "size": "256x64",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.0001249425551470588,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-togglebutton-1x.png"
+  },
+  {
+    "id": "enyo2-gradient-togglebutton",
+    "sprites": [
+      "gradient.png",
+      "gradient-invert.png"
+    ],
+    "scale": 1.5,
+    "size": "384x96",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.0004597715822440087,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-togglebutton-1_5x.png"
+  },
+  {
+    "id": "enyo2-gradient-togglebutton",
+    "sprites": [
+      "gradient.png",
+      "gradient-invert.png"
+    ],
+    "scale": 2,
+    "size": "512x128",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.00018523970460580065,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-togglebutton-2x.png"
+  },
+  {
+    "id": "enyo2-gradient-progressbar",
+    "sprites": [
+      "gradient.png",
+      "gradient-invert.png"
+    ],
+    "scale": 1,
+    "size": "316x42",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.00031251600499552845,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-progressbar-1x.png"
+  },
+  {
+    "id": "enyo2-gradient-progressbar",
+    "sprites": [
+      "gradient.png",
+      "gradient-invert.png"
+    ],
+    "scale": 1.5,
+    "size": "474x63",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.0001789933038381785,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-progressbar-1_5x.png"
+  },
+  {
+    "id": "enyo2-gradient-progressbar",
+    "sprites": [
+      "gradient.png",
+      "gradient-invert.png"
+    ],
+    "scale": 2,
+    "size": "632x84",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.00026804674049647986,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-progressbar-2x.png"
+  },
+  {
+    "id": "enyo2-gradient-groupbox",
+    "sprites": [
+      "gradient.png"
+    ],
+    "scale": 1,
+    "size": "256x71",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-groupbox-1x.png"
+  },
+  {
+    "id": "enyo2-gradient-groupbox",
+    "sprites": [
+      "gradient.png"
+    ],
+    "scale": 1.5,
+    "size": "384x107",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.00014335562885590372,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-groupbox-1_5x.png"
+  },
+  {
+    "id": "enyo2-gradient-groupbox",
+    "sprites": [
+      "gradient.png"
+    ],
+    "scale": 2,
+    "size": "512x142",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-gradient-groupbox-2x.png"
+  },
+  {
+    "id": "enyo2-checkbox",
+    "sprites": [
+      "checkbox.png"
+    ],
+    "scale": 1,
+    "size": "256x64",
+    "sizeMatch": true,
+    "mismatch": 0.0069580078125,
+    "shape": 0.00482177734375,
+    "mean": 0.001923764297385621,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-checkbox-1x.png"
+  },
+  {
+    "id": "enyo2-checkbox",
+    "sprites": [
+      "checkbox.png"
+    ],
+    "scale": 1.5,
+    "size": "384x96",
+    "sizeMatch": true,
+    "mismatch": 0.011773003472222222,
+    "shape": 0.006591796875,
+    "mean": 0.0027299779865649965,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-checkbox-1_5x.png"
+  },
+  {
+    "id": "enyo2-checkbox",
+    "sprites": [
+      "checkbox.png"
+    ],
+    "scale": 2,
+    "size": "512x128",
+    "sizeMatch": true,
+    "mismatch": 0.0267791748046875,
+    "shape": 0.0198211669921875,
+    "mean": 0.004359047085631128,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-checkbox-2x.png"
+  },
+  {
+    "id": "enyo2-slider",
+    "sprites": [
+      "slider-handle.png"
+    ],
+    "scale": 1,
+    "size": "316x86",
+    "sizeMatch": true,
+    "mismatch": 0.00033117456579334707,
+    "shape": 0.00011039152193111568,
+    "mean": 0.0004226143406042625,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-slider-1x.png"
+  },
+  {
+    "id": "enyo2-slider",
+    "sprites": [
+      "slider-handle.png"
+    ],
+    "scale": 1.5,
+    "size": "474x129",
+    "sizeMatch": true,
+    "mismatch": 0.0033199228077061458,
+    "shape": 0.0021914761390769634,
+    "mean": 0.0009743314458547622,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-slider-1_5x.png"
+  },
+  {
+    "id": "enyo2-slider",
+    "sprites": [
+      "slider-handle.png"
+    ],
+    "scale": 2,
+    "size": "632x172",
+    "sizeMatch": true,
+    "mismatch": 0.0037717103326464527,
+    "shape": 0.002281424786576391,
+    "mean": 0.0007801842648549951,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-slider-2x.png"
+  },
+  {
+    "id": "enyo2-slider-pressed",
+    "sprites": [
+      "slider-handle.png"
+    ],
+    "scale": 1,
+    "size": "316x86",
+    "sizeMatch": true,
+    "mismatch": 0.0013982926111274655,
+    "shape": 0.0006991463055637327,
+    "mean": 0.0004421432982966516,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-slider-pressed-1x.png"
+  },
+  {
+    "id": "enyo2-slider-pressed",
+    "sprites": [
+      "slider-handle.png"
+    ],
+    "scale": 1.5,
+    "size": "474x129",
+    "sizeMatch": true,
+    "mismatch": 0.004415660877244628,
+    "shape": 0.0027802309227095805,
+    "mean": 0.0009845502107994387,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-slider-pressed-1_5x.png"
+  },
+  {
+    "id": "enyo2-slider-pressed",
+    "sprites": [
+      "slider-handle.png"
+    ],
+    "scale": 2,
+    "size": "632x172",
+    "sizeMatch": true,
+    "mismatch": 0.004737636149543715,
+    "shape": 0.002971371798645864,
+    "mean": 0.0007792342724549343,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-slider-pressed-2x.png"
+  },
+  {
+    "id": "enyo2-spinner-dark",
+    "sprites": [
+      "spinner-dark.gif"
+    ],
+    "scale": 1,
+    "size": "75x78",
+    "sizeMatch": true,
+    "mismatch": 0.03829059829059829,
+    "shape": 0.02735042735042735,
+    "mean": 0.017686609686609688,
+    "scored": false,
+    "note": "",
+    "crop": "crops/enyo2-spinner-dark-1x.png"
+  },
+  {
+    "id": "enyo2-spinner-dark",
+    "sprites": [
+      "spinner-dark.gif"
+    ],
+    "scale": 1.5,
+    "size": "113x117",
+    "sizeMatch": true,
+    "mismatch": 0.04757582633688828,
+    "shape": 0.040617199909235305,
+    "mean": 0.017992468903452765,
+    "scored": false,
+    "note": "",
+    "crop": "crops/enyo2-spinner-dark-1_5x.png"
+  },
+  {
+    "id": "enyo2-spinner-dark",
+    "sprites": [
+      "spinner-dark.gif"
+    ],
+    "scale": 2,
+    "size": "150x156",
+    "sizeMatch": true,
+    "mismatch": 0.05076923076923077,
+    "shape": 0.0420940170940171,
+    "mean": 0.01853996983408748,
+    "scored": false,
+    "note": "",
+    "crop": "crops/enyo2-spinner-dark-2x.png"
+  },
+  {
+    "id": "enyo2-spinner-light",
+    "sprites": [
+      "spinner-light.gif"
+    ],
+    "scale": 1,
+    "size": "75x78",
+    "sizeMatch": true,
+    "mismatch": 0.04376068376068376,
+    "shape": 0.037606837606837605,
+    "mean": 0.024028825205295794,
+    "scored": false,
+    "note": "",
+    "crop": "crops/enyo2-spinner-light-1x.png"
+  },
+  {
+    "id": "enyo2-spinner-light",
+    "sprites": [
+      "spinner-light.gif"
+    ],
+    "scale": 1.5,
+    "size": "113x117",
+    "sizeMatch": true,
+    "mismatch": 0.05302170788896453,
+    "shape": 0.04470161107329249,
+    "mean": 0.02541856315932318,
+    "scored": false,
+    "note": "",
+    "crop": "crops/enyo2-spinner-light-1_5x.png"
+  },
+  {
+    "id": "enyo2-spinner-light",
+    "sprites": [
+      "spinner-light.gif"
+    ],
+    "scale": 2,
+    "size": "150x156",
+    "sizeMatch": true,
+    "mismatch": 0.05829059829059829,
+    "shape": 0.04974358974358974,
+    "mean": 0.026515669515669516,
+    "scored": false,
+    "note": "",
+    "crop": "crops/enyo2-spinner-light-2x.png"
+  },
+  {
+    "id": "enyo2-tab-close",
+    "sprites": [
+      "close-inactive.png"
+    ],
+    "scale": 1,
+    "size": "276x52",
+    "sizeMatch": true,
+    "mismatch": 0.002926421404682274,
+    "shape": 0.001254180602006689,
+    "mean": 0.000622445187662579,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-tab-close-1x.png"
+  },
+  {
+    "id": "enyo2-tab-close",
+    "sprites": [
+      "close-inactive.png"
+    ],
+    "scale": 1.5,
+    "size": "414x79",
+    "sizeMatch": true,
+    "mismatch": 0.004341711001039565,
+    "shape": 0.0017122240567479974,
+    "mean": 0.0007143859194751098,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-tab-close-1_5x.png"
+  },
+  {
+    "id": "enyo2-tab-close",
+    "sprites": [
+      "close-inactive.png"
+    ],
+    "scale": 2,
+    "size": "552x105",
+    "sizeMatch": true,
+    "mismatch": 0.004451345755693582,
+    "shape": 0.0018633540372670807,
+    "mean": 0.0007648276701985142,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-tab-close-2x.png"
+  },
+  {
+    "id": "enyo2-tab-close-hover",
+    "sprites": [
+      "close-active.png"
+    ],
+    "scale": 1,
+    "size": "276x52",
+    "sizeMatch": true,
+    "mismatch": 0.009894091415830546,
+    "shape": 0.007246376811594203,
+    "mean": 0.0010443307757885764,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-tab-close-hover-1x.png"
+  },
+  {
+    "id": "enyo2-tab-close-hover",
+    "sprites": [
+      "close-active.png"
+    ],
+    "scale": 1.5,
+    "size": "414x79",
+    "sizeMatch": true,
+    "mismatch": 0.012811104996025195,
+    "shape": 0.009417232312113985,
+    "mean": 0.0013030328827754016,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-tab-close-hover-1_5x.png"
+  },
+  {
+    "id": "enyo2-tab-close-hover",
+    "sprites": [
+      "close-active.png"
+    ],
+    "scale": 2,
+    "size": "552x105",
+    "sizeMatch": true,
+    "mismatch": 0.014113181504485853,
+    "shape": 0.00992063492063492,
+    "mean": 0.0014720316467972052,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-tab-close-hover-2x.png"
+  },
+  {
+    "id": "enyo2-progress-cancel",
+    "sprites": [
+      "progress-button-cancel.png"
+    ],
+    "scale": 1,
+    "size": "316x70",
+    "sizeMatch": true,
+    "mismatch": 0.0011754068716094033,
+    "shape": 0.0002260397830018083,
+    "mean": 0.00041189471569218406,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-progress-cancel-1x.png"
+  },
+  {
+    "id": "enyo2-progress-cancel",
+    "sprites": [
+      "progress-button-cancel.png"
+    ],
+    "scale": 1.5,
+    "size": "474x105",
+    "sizeMatch": true,
+    "mismatch": 0.0022101667671287923,
+    "shape": 0.0006429576049829214,
+    "mean": 0.0007320471554772871,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-progress-cancel-1_5x.png"
+  },
+  {
+    "id": "enyo2-progress-cancel",
+    "sprites": [
+      "progress-button-cancel.png"
+    ],
+    "scale": 2,
+    "size": "632x140",
+    "sizeMatch": true,
+    "mismatch": 0.0024638336347197107,
+    "shape": 0.0010510849909584087,
+    "mean": 0.0007894697963573615,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-progress-cancel-2x.png"
+  },
+  {
+    "id": "enyo2-progress-cancel-pressed",
+    "sprites": [
+      "progress-button-cancel.png"
+    ],
+    "scale": 1,
+    "size": "316x70",
+    "sizeMatch": true,
+    "mismatch": 0.0012658227848101266,
+    "shape": 0.0007685352622061483,
+    "mean": 0.0003348934510513066,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-progress-cancel-pressed-1x.png"
+  },
+  {
+    "id": "enyo2-progress-cancel-pressed",
+    "sprites": [
+      "progress-button-cancel.png"
+    ],
+    "scale": 1.5,
+    "size": "474x105",
+    "sizeMatch": true,
+    "mismatch": 0.003074141048824593,
+    "shape": 0.002109704641350211,
+    "mean": 0.0006560111151821254,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-progress-cancel-pressed-1_5x.png"
+  },
+  {
+    "id": "enyo2-progress-cancel-pressed",
+    "sprites": [
+      "progress-button-cancel.png"
+    ],
+    "scale": 2,
+    "size": "632x140",
+    "sizeMatch": true,
+    "mismatch": 0.003367992766726944,
+    "shape": 0.002192585895117541,
+    "mean": 0.0007356339160136629,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-progress-cancel-pressed-2x.png"
+  },
+  {
+    "id": "enyo2-more",
+    "sprites": [
+      "more.png"
+    ],
+    "scale": 1,
+    "size": "256x73",
+    "sizeMatch": true,
+    "mismatch": 0.0010702054794520547,
+    "shape": 0.0008561643835616438,
+    "mean": 0.0009291202211478199,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-more-1x.png"
+  },
+  {
+    "id": "enyo2-more",
+    "sprites": [
+      "more.png"
+    ],
+    "scale": 1.5,
+    "size": "384x110",
+    "sizeMatch": true,
+    "mismatch": 0.002556818181818182,
+    "shape": 0.0012073863636363636,
+    "mean": 0.0011328357100415924,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-more-1_5x.png"
+  },
+  {
+    "id": "enyo2-more",
+    "sprites": [
+      "more.png"
+    ],
+    "scale": 2,
+    "size": "512x146",
+    "sizeMatch": true,
+    "mismatch": 0.009471318493150685,
+    "shape": 0.007705479452054794,
+    "mean": 0.001288286076416868,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-more-2x.png"
+  },
+  {
+    "id": "enyo2-more-active",
+    "sprites": [
+      "more.png"
+    ],
+    "scale": 1,
+    "size": "256x73",
+    "sizeMatch": true,
+    "mismatch": 0.0017658390410958903,
+    "shape": 0.0017658390410958903,
+    "mean": 0.0008650477885218014,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-more-active-1x.png"
+  },
+  {
+    "id": "enyo2-more-active",
+    "sprites": [
+      "more.png"
+    ],
+    "scale": 1.5,
+    "size": "384x110",
+    "sizeMatch": true,
+    "mismatch": 0.003977272727272727,
+    "shape": 0.0038352272727272727,
+    "mean": 0.0011133083283818579,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-more-active-1_5x.png"
+  },
+  {
+    "id": "enyo2-more-active",
+    "sprites": [
+      "more.png"
+    ],
+    "scale": 2,
+    "size": "512x146",
+    "sizeMatch": true,
+    "mismatch": 0.010835830479452056,
+    "shape": 0.010006421232876712,
+    "mean": 0.0012202266037693616,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-more-active-2x.png"
+  },
+  {
+    "id": "enyo2-grabber",
+    "sprites": [
+      "grabbutton.png"
+    ],
+    "scale": 1,
+    "size": "96x59",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.00013085742771684944,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-grabber-1x.png"
+  },
+  {
+    "id": "enyo2-grabber",
+    "sprites": [
+      "grabbutton.png"
+    ],
+    "scale": 1.5,
+    "size": "144x89",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.00024203813860125824,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-grabber-1_5x.png"
+  },
+  {
+    "id": "enyo2-grabber",
+    "sprites": [
+      "grabbutton.png"
+    ],
+    "scale": 2,
+    "size": "192x118",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.0004680403234740224,
+    "scored": true,
+    "note": "",
+    "crop": "crops/enyo2-grabber-2x.png"
+  },
+  {
+    "id": "layout-form-controls",
+    "sprites": [],
+    "scale": 1,
+    "size": "336x209",
+    "sizeMatch": true,
+    "mismatch": 0.00196514012303486,
+    "shape": 0,
+    "mean": 0.0002069754004738525,
+    "scored": true,
+    "note": "",
+    "crop": "crops/layout-form-controls-1x.png"
+  },
+  {
+    "id": "layout-form-controls",
+    "sprites": [],
+    "scale": 1.5,
+    "size": "504x313",
+    "sizeMatch": true,
+    "mismatch": 0.0013502205994218774,
+    "shape": 0.0007480095339520259,
+    "mean": 0.00016583488205363793,
+    "scored": true,
+    "note": "",
+    "crop": "crops/layout-form-controls-1_5x.png"
+  },
+  {
+    "id": "layout-form-controls",
+    "sprites": [],
+    "scale": 2,
+    "size": "672x418",
+    "sizeMatch": true,
+    "mismatch": 0.0010181704260651629,
+    "shape": 0.0009754499886078834,
+    "mean": 0.0001827950744359413,
+    "scored": true,
+    "note": "",
+    "crop": "crops/layout-form-controls-2x.png"
+  },
+  {
+    "id": "parts-divider-alpha",
+    "sprites": [
+      "webos-divider.png",
+      "webos-divider-1.5.png"
+    ],
+    "scale": 1,
+    "size": "336x46",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0,
+    "scored": true,
+    "note": "",
+    "crop": "crops/parts-divider-alpha-1x.png"
+  },
+  {
+    "id": "parts-divider-alpha",
+    "sprites": [
+      "webos-divider.png",
+      "webos-divider-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "504x69",
+    "sizeMatch": true,
+    "mismatch": 0.012508626639061422,
+    "shape": 0,
+    "mean": 0.004463862839821919,
+    "scored": true,
+    "note": "",
+    "crop": "crops/parts-divider-alpha-1_5x.png"
+  },
+  {
+    "id": "parts-divider-alpha",
+    "sprites": [
+      "webos-divider.png",
+      "webos-divider-1.5.png"
+    ],
+    "scale": 2,
+    "size": "672x92",
+    "sizeMatch": true,
+    "mismatch": 0.018762939958592132,
+    "shape": 0.018762939958592132,
+    "mean": 0.005175137687925412,
+    "scored": true,
+    "note": "",
+    "crop": "crops/parts-divider-alpha-2x.png"
+  },
+  {
+    "id": "parts-dividerdrawer-open",
+    "sprites": [
+      "webos-divider-arrow.png",
+      "webos-divider-arrow-1.5.png"
+    ],
+    "scale": 1,
+    "size": "336x56",
+    "sizeMatch": true,
+    "mismatch": 0.009088010204081632,
+    "shape": 0.006909013605442177,
+    "mean": 0.0010949518696367435,
+    "scored": true,
+    "note": "",
+    "crop": "crops/parts-dividerdrawer-open-1x.png"
+  },
+  {
+    "id": "parts-dividerdrawer-open",
+    "sprites": [
+      "webos-divider-arrow.png",
+      "webos-divider-arrow-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "504x84",
+    "sizeMatch": true,
+    "mismatch": 0.035076530612244895,
+    "shape": 0.030635865457294027,
+    "mean": 0.0056649202891032955,
+    "scored": true,
+    "note": "",
+    "crop": "crops/parts-dividerdrawer-open-1_5x.png"
+  },
+  {
+    "id": "parts-dividerdrawer-open",
+    "sprites": [
+      "webos-divider-arrow.png",
+      "webos-divider-arrow-1.5.png"
+    ],
+    "scale": 2,
+    "size": "672x112",
+    "sizeMatch": true,
+    "mismatch": 0.023875956632653062,
+    "shape": 0.01995642006802721,
+    "mean": 0.003989720888355342,
+    "scored": true,
+    "note": "",
+    "crop": "crops/parts-dividerdrawer-open-2x.png"
+  },
+  {
+    "id": "parts-dividerdrawer-closed",
+    "sprites": [
+      "webos-divider-arrow.png",
+      "webos-divider-arrow-1.5.png"
+    ],
+    "scale": 1,
+    "size": "336x56",
+    "sizeMatch": true,
+    "mismatch": 0.008397108843537416,
+    "shape": 0.005899234693877551,
+    "mean": 0.0010316626650660264,
+    "scored": true,
+    "note": "",
+    "crop": "crops/parts-dividerdrawer-closed-1x.png"
+  },
+  {
+    "id": "parts-dividerdrawer-closed",
+    "sprites": [
+      "webos-divider-arrow.png",
+      "webos-divider-arrow-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "504x84",
+    "sizeMatch": true,
+    "mismatch": 0.03606859410430839,
+    "shape": 0.03139172335600907,
+    "mean": 0.00584252219406281,
+    "scored": true,
+    "note": "",
+    "crop": "crops/parts-dividerdrawer-closed-1_5x.png"
+  },
+  {
+    "id": "parts-dividerdrawer-closed",
+    "sprites": [
+      "webos-divider-arrow.png",
+      "webos-divider-arrow-1.5.png"
+    ],
+    "scale": 2,
+    "size": "672x112",
+    "sizeMatch": true,
+    "mismatch": 0.024287840136054423,
+    "shape": 0.020448022959183673,
+    "mean": 0.0041820547663509846,
+    "scored": true,
+    "note": "",
+    "crop": "crops/parts-dividerdrawer-closed-2x.png"
+  },
+  {
+    "id": "parts-arrow-frames",
+    "sprites": [
+      "webos-divider-arrow.png",
+      "webos-divider-arrow-1.5.png"
+    ],
+    "scale": 1,
+    "size": "336x56",
+    "sizeMatch": true,
+    "mismatch": 0.048150510204081634,
+    "shape": 0.039381377551020405,
+    "mean": 0.009572162198212619,
+    "scored": true,
+    "note": "",
+    "crop": "crops/parts-arrow-frames-1x.png"
+  },
+  {
+    "id": "parts-arrow-frames",
+    "sprites": [
+      "webos-divider-arrow.png",
+      "webos-divider-arrow-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "504x84",
+    "sizeMatch": true,
+    "mismatch": 0.06353930461073318,
+    "shape": 0.0455640589569161,
+    "mean": 0.012570799924908236,
+    "scored": true,
+    "note": "",
+    "crop": "crops/parts-arrow-frames-1_5x.png"
+  },
+  {
+    "id": "parts-arrow-frames",
+    "sprites": [
+      "webos-divider-arrow.png",
+      "webos-divider-arrow-1.5.png"
+    ],
+    "scale": 2,
+    "size": "672x112",
+    "sizeMatch": true,
+    "mismatch": 0.06091889880952381,
+    "shape": 0.04536033163265306,
+    "mean": 0.011713018540749633,
+    "scored": true,
+    "note": "",
+    "crop": "crops/parts-arrow-frames-2x.png"
+  },
+  {
+    "id": "parts-toolbar",
+    "sprites": [
+      "webos-toolbar.png",
+      "webos-toolbar-1.5.png"
+    ],
+    "scale": 1,
+    "size": "336x72",
+    "sizeMatch": true,
+    "mismatch": 0,
+    "shape": 0,
+    "mean": 0.003486217017671266,
+    "scored": false,
+    "note": "",
+    "crop": "crops/parts-toolbar-1x.png"
+  },
+  {
+    "id": "parts-toolbar",
+    "sprites": [
+      "webos-toolbar.png",
+      "webos-toolbar-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "504x108",
+    "sizeMatch": true,
+    "mismatch": 0.008818342151675485,
+    "shape": 0.008818342151675485,
+    "mean": 0.004793988926160313,
+    "scored": false,
+    "note": "",
+    "crop": "crops/parts-toolbar-1_5x.png"
+  },
+  {
+    "id": "parts-toolbar",
+    "sprites": [
+      "webos-toolbar.png",
+      "webos-toolbar-1.5.png"
+    ],
+    "scale": 2,
+    "size": "672x144",
+    "sizeMatch": true,
+    "mismatch": 0.01984126984126984,
+    "shape": 0.0031415343915343914,
+    "mean": 0.006094341671853927,
+    "scored": false,
+    "note": "",
+    "crop": "crops/parts-toolbar-2x.png"
+  },
+  {
+    "id": "parts-toolbar-controls",
+    "sprites": [
+      "webos-toolbar.png",
+      "webos-toolbar-1.5.png"
+    ],
+    "scale": 1,
+    "size": "336x126",
+    "sizeMatch": true,
+    "mismatch": 0.0034486016628873773,
+    "shape": 0,
+    "mean": 0.0021482049609967443,
+    "scored": false,
+    "note": "",
+    "crop": "crops/parts-toolbar-controls-1x.png"
+  },
+  {
+    "id": "parts-toolbar-controls",
+    "sprites": [
+      "webos-toolbar.png",
+      "webos-toolbar-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "504x189",
+    "sizeMatch": true,
+    "mismatch": 0.007317124380616444,
+    "shape": 0.005039052658100277,
+    "mean": 0.002932723157850246,
+    "scored": false,
+    "note": "",
+    "crop": "crops/parts-toolbar-controls-1_5x.png"
+  },
+  {
+    "id": "parts-toolbar-controls",
+    "sprites": [
+      "webos-toolbar.png",
+      "webos-toolbar-1.5.png"
+    ],
+    "scale": 2,
+    "size": "672x252",
+    "sizeMatch": true,
+    "mismatch": 0.013085789871504157,
+    "shape": 0.003495842781557067,
+    "mean": 0.003548811499908605,
+    "scored": false,
+    "note": "",
+    "crop": "crops/parts-toolbar-controls-2x.png"
+  },
+  {
+    "id": "parts-confirmprompt",
+    "sprites": [
+      "webos-confirmprompt-background.png",
+      "webos-confirmprompt-background-1.5.png"
+    ],
+    "scale": 1,
+    "size": "336x106",
+    "sizeMatch": true,
+    "mismatch": 0.004660826594788859,
+    "shape": 0,
+    "mean": 0.009281133837182673,
+    "scored": false,
+    "note": "",
+    "crop": "crops/parts-confirmprompt-1x.png"
+  },
+  {
+    "id": "parts-confirmprompt",
+    "sprites": [
+      "webos-confirmprompt-background.png",
+      "webos-confirmprompt-background-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "504x159",
+    "sizeMatch": true,
+    "mismatch": 0.038759109513826495,
+    "shape": 0.016197464310671858,
+    "mean": 0.013675395618298565,
+    "scored": false,
+    "note": "",
+    "crop": "crops/parts-confirmprompt-1_5x.png"
+  },
+  {
+    "id": "parts-confirmprompt",
+    "sprites": [
+      "webos-confirmprompt-background.png",
+      "webos-confirmprompt-background-1.5.png"
+    ],
+    "scale": 2,
+    "size": "672x212",
+    "sizeMatch": true,
+    "mismatch": 0.028870451482479784,
+    "shape": 0.010641284815813118,
+    "mean": 0.013917929593220937,
+    "scored": false,
+    "note": "",
+    "crop": "crops/parts-confirmprompt-2x.png"
+  },
+  {
+    "id": "parts-confirmprompt-item",
+    "sprites": [
+      "webos-confirmprompt-background.png",
+      "webos-confirmprompt-background-1.5.png"
+    ],
+    "scale": 1,
+    "size": "336x76",
+    "sizeMatch": true,
+    "mismatch": 0.00650062656641604,
+    "shape": 0,
+    "mean": 0.0076156997886874045,
+    "scored": false,
+    "note": "",
+    "crop": "crops/parts-confirmprompt-item-1x.png"
+  },
+  {
+    "id": "parts-confirmprompt-item",
+    "sprites": [
+      "webos-confirmprompt-background.png",
+      "webos-confirmprompt-background-1.5.png"
+    ],
+    "scale": 1.5,
+    "size": "504x114",
+    "sizeMatch": true,
+    "mismatch": 0.04610484544695071,
+    "shape": 0.015385686438318016,
+    "mean": 0.014122292841763086,
+    "scored": false,
+    "note": "",
+    "crop": "crops/parts-confirmprompt-item-1_5x.png"
+  },
+  {
+    "id": "parts-confirmprompt-item",
+    "sprites": [
+      "webos-confirmprompt-background.png",
+      "webos-confirmprompt-background-1.5.png"
+    ],
+    "scale": 2,
+    "size": "672x152",
+    "sizeMatch": true,
+    "mismatch": 0.04029605263157895,
+    "shape": 0.01456766917293233,
+    "mean": 0.014215827047193146,
+    "scored": false,
+    "note": "",
+    "crop": "crops/parts-confirmprompt-item-2x.png"
+  }
+]

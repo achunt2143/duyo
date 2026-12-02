@@ -1,7 +1,8 @@
 import { kind, type Component, type ComponentDefinition, type ComponentEvent } from '@duyo/core';
 
-// The icon sprite Onyx's own icon buttons use: two states, one above the other.
-import moreIcon from '../../../packages/onyx/src/images/more.png';
+// The icon sprite Onyx's own icon buttons use: states stacked one above the other. These are the More
+// dots as @duyo/onyx draws them (its --onyx-more-toolbar-button-image).
+import moreIcon from './more.svg';
 
 /**
  * The Onyx pack, as Enyo's Onyx sampler showed it. Each section's root carries the `onyx`
@@ -310,14 +311,13 @@ kind({
         {
           name: 'detailView',
           style: 'width: 280px;',
-          peekWidth: 48,
           components: [
             { kind: 'onyx.Header', content: 'Inbox' },
             {
               fit: true,
               style: 'overflow: auto;',
               components: [
-                { kind: 'onyx.Item', content: 'The middle view peeks out from under the last' },
+                { kind: 'onyx.Item', content: 'Drag this view left and it covers the list' },
                 { kind: 'onyx.Divider', caption: 'EARLIER' },
                 { kind: 'onyx.Item', content: 'A Divider is a caption between two rules' },
               ],
@@ -328,7 +328,6 @@ kind({
         {
           name: 'moreView',
           fit: true,
-          peekWidth: 48,
           components: [
             {
               kind: 'onyx.Header',

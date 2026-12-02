@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>sprite-diff page</title>
+<style>
+	html, body { margin: 0; background: #fff; font-family: Arial, Helvetica, sans-serif; }
+	#cases { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 16px; }
+	.case { display: inline-block; padding: 8px; position: relative; box-sizing: content-box; }
+	/* no transitions or blinking carets in screenshots */
+	*, *::before, *::after { transition: none !important; caret-color: transparent !important; }
+	body.paused *, body.paused *::before, body.paused *::after { animation-play-state: paused !important; animation-delay: 0s !important; }
+</style>
+<script type="module">
+	import { cases } from './cases.mjs';
+	const q = new URLSearchParams(location.search);
+	const side = q.get('side') || 'after';
+	const only = (q.get('only') || '').split(',').filter(Boolean);
+	const link = document.createElement('link');
+	link.rel = 'stylesheet';
+	link.href = side === 'before' ? './fixtures/before/css/index.css' : '../../src/css/index.css';
+	document.head.append(link);
+	if (q.has('paused')) document.body.classList.add('paused');
+	// ?reset: the page-wide box-sizing reset many stylesheets carry (Remochi's does); Onyx must not change under it
+	if (q.has('reset')) {
+		const reset = document.createElement('style');
+		reset.textContent = '* { box-sizing: border-box; }';
+		document.head.append(reset);
+	}
+	const root = document.getElementById('cases');
+	for (const c of cases) {
+		if (only.length && !only.some((o) => c.id.includes(o))) continue;
+		const box = document.createElement('div');
+		box.className = 'case';
+		box.dataset.id = c.id;
+		box.style.background = c.bg || '#fff';
+		if (c.width) box.style.width = c.width + 'px';
+		box.innerHTML = c.html;
+		if (q.has('labels')) box.title = c.id;
+		root.append(box);
+	}
+	await new Promise((ok) => (link.sheet ? ok() : link.addEventListener('load', ok)));
+	await document.fonts.ready;
+	// let border-images and backgrounds decode
+	await new Promise((ok) => setTimeout(ok, 400));
+	window.__ready = true;
+</script>
+</head>
+<body><div id="cases"></div></body>
+</html>
