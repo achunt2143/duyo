@@ -1,4 +1,5 @@
 {
   "views": "src",
-  "kinds": "src/sections.ts"
+  "kinds": "src/sections.ts",
+  "theme": "onyx"
 }
