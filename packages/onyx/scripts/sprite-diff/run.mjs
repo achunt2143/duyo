@@ -116,7 +116,7 @@ try {
 			const r = await evaluate(`window.__compare(${JSON.stringify(before[c.id])}, ${JSON.stringify(after[c.id])})`);
 			const name = `${c.id}-${String(scale).replace('.', '_')}x.png`;
 			writeFileSync(join(cropDir, name), Buffer.from(r.crop.split(',')[1], 'base64'));
-			const scored = !c.texture && !c.animated;
+			const scored = !c.texture && !c.animated && !c.byEye;
 			results.push({ id: c.id, sprites: c.sprites, scale, size: r.size, sizeMatch: r.sizeMatch, mismatch: r.mismatch, shape: r.shape, mean: r.mean, scored, note: c.note || '', crop: `crops/${name}` });
 			const pct = (v) => (v * 100).toFixed(2).padStart(6) + '%';
 			console.log(`${c.id.padEnd(34)} ${String(scale).padEnd(4)}x ${r.size.padEnd(10)} mismatch ${pct(r.mismatch)} shape ${pct(r.shape)} mean ${pct(r.mean)}${scored ? '' : '  (by eye)'}${r.sizeMatch ? '' : '  SIZE DIFFERS'}`);

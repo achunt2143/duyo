@@ -84,10 +84,16 @@
 	animation-name: onyx-fade-out;
 }
 
+/*
+ * Full width by default, as on webOS. --onyx-dialog-max-width (none) makes it narrower, centred on its edge; its sides
+ * are drawn finished either way (see below), so a narrower dialog looks as intended.
+ */
 .onyx-dialog {
 	left: 0;
 	right: 0;
 	bottom: 0;
+	max-width: var(--onyx-dialog-max-width);
+	margin: 0 auto;
 	border: 32px solid transparent;
 	border-width: 32px 24px 32px 24px;
 }
@@ -120,8 +126,13 @@
 		inset 0 2px 4px rgba(0, 0, 0, 0.14),
 		inset 3px 0 3px -2px rgba(0, 0, 0, 0.1),
 		inset -3px 0 3px -2px rgba(0, 0, 0, 0.1);
-	/* as the sprite, nothing is drawn outside the box: the shadow is cut off at its sides and below */
-	clip-path: inset(-9px 0 0);
+	/*
+	 * The sprite cut the outline and the shadow off at the sides as well as below, which nobody saw on webOS because the
+	 * dialog was always as wide as the screen, but it leaves a narrower one with bare sides and a shadow that stops in a
+	 * hard line at its corners. Here only the bottom, where the dialog meets the edge it slid in from, is cut: the
+	 * outline runs down the sides and the shadow wraps round the corners. At full width the sides are off the screen.
+	 */
+	clip-path: inset(-9px -9px 0);
 	pointer-events: none;
 }
 

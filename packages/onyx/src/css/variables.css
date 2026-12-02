@@ -56,6 +56,8 @@
 	--onyx-picker-background: #E1E1E1;
 	--onyx-picker-item-background: #cde7fe;
 	--onyx-popup-background: #4C4C4C;
+	/* the webOS toaster dialog (onyx.Dialog, DialogPrompt): as wide as its screen unless this says otherwise */
+	--onyx-dialog-max-width: none;
 	--onyx-progressbar-background: #B8B8B8;
 	--onyx-progressbar-bar-background: #58ABEF;
 	--onyx-radiobutton-active-background: #0091F2;

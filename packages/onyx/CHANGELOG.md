@@ -6,6 +6,10 @@
   knob, spinners, buttons and the rest, 37 PNGs and GIFs with their 1.5× copies) is drawn in CSS
   and SVG, measured from the originals. Sizes and layout are unchanged. The webOS Toolbar and
   ConfirmPrompt grain is generated noise matched to the originals' grain.
+- The webOS `Dialog` and `DialogPrompt` can be narrower than the screen: `--onyx-dialog-max-width`
+  (default `none`, full width as on webOS) centres it. Its outline now runs down its sides and its
+  shadow wraps round the top corners; Enyo 1.0's art cut both off at the sides, which only went
+  unseen because the dialog was always full width. A full-width dialog looks as before.
 - `scripts/sprite-diff` renders each drawing beside the original at 1×, 1.5× and 2× and reports
   the differences.
 

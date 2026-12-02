@@ -10,6 +10,7 @@ See `../README.md` for what the columns mean.
 - The 1.5x sprites put the bottom edge of the labelled frames one device pixel closer to the box than the 1x ones; the drawing keeps the 1x distance.
 - Toaster dialog: the 1.5x sprite is a different, simpler render (face 2 css px lower, no soft shadow above it, flat until the middle); the drawing follows the 1x sprite, so at 1.5x it differs by the shadow and a 2px offset of the top edge.
 - Dialog: the 1px light rim on the left of the face, which fades out over the top 50px, is not drawn.
+- Toaster dialog sides: the sprite cut its outline and shadow off at the sides (a bug that full-width webOS dialogs hid). The drawing cuts only the bottom, so a narrower dialog (`toaster-dialog-narrow`, `--onyx-dialog-max-width`) has an outlined side and a shadow that wraps round its corners. At full width the sides are past the screen edge, so the full-width cases score as before.
 
 - header: a CSS linear-gradient border-image: the white top line, the white sheen fading over the grey through five points of the 1x sprite's per-row alpha (within 2/255), and the grey bottom line. It covers 1x and 1.5x, so the 1.5x sprite and its media query are gone.
 - divider: the 1x cap is a 4px vertical CSS gradient (transparent, #4987c0, #5aa6ec, white at 21% alpha). The 1.5x sprite is 6 device rows with its rule two device rows lower, so it has its own gradient in a 1.5dppx block. At 1.5x the rule still differs by about one device row (3% of the crop).
@@ -47,11 +48,14 @@ See `../README.md` for what the columns mean.
 | `dialog-modal-group` | `webos-dialog.png` `webos-dialog-1.5.png` `webos-dialog-group-labeled.png` `webos-dialog-group-labeled-1.5.png` | 1.5× | 564x365 | 1.78% | 1.23% | 0.59% | ![](crops/dialog-modal-group-1_5x.png) |
 | `dialog-modal-group` | `webos-dialog.png` `webos-dialog-1.5.png` `webos-dialog-group-labeled.png` `webos-dialog-group-labeled-1.5.png` | 2× | 752x486 | 1.99% | 1.06% | 0.57% | ![](crops/dialog-modal-group-2x.png) |
 | `toaster-dialog-prompt` | `webos-toaster-dialog.png` `webos-toaster-dialog-1.5.png` | 1× | 336x246 | 0.79% | 0.02% | 0.36% | ![](crops/toaster-dialog-prompt-1x.png) |
-| `toaster-dialog-prompt` | `webos-toaster-dialog.png` `webos-toaster-dialog-1.5.png` | 1.5× | 504x369 | 2.21% | 1.72% | 0.85% | ![](crops/toaster-dialog-prompt-1_5x.png) |
+| `toaster-dialog-prompt` | `webos-toaster-dialog.png` `webos-toaster-dialog-1.5.png` | 1.5× | 504x369 | 2.22% | 1.72% | 0.84% | ![](crops/toaster-dialog-prompt-1_5x.png) |
 | `toaster-dialog-prompt` | `webos-toaster-dialog.png` `webos-toaster-dialog-1.5.png` | 2× | 672x492 | 1.87% | 1.84% | 0.86% | ![](crops/toaster-dialog-prompt-2x.png) |
 | `toaster-dialog-plain` | `webos-toaster-dialog.png` `webos-toaster-dialog-1.5.png` | 1× | 336x136 | 0.12% | 0.04% | 0.32% | ![](crops/toaster-dialog-plain-1x.png) |
-| `toaster-dialog-plain` | `webos-toaster-dialog.png` `webos-toaster-dialog-1.5.png` | 1.5× | 504x204 | 1.89% | 1.73% | 0.67% | ![](crops/toaster-dialog-plain-1_5x.png) |
-| `toaster-dialog-plain` | `webos-toaster-dialog.png` `webos-toaster-dialog-1.5.png` | 2× | 672x272 | 1.42% | 1.32% | 0.62% | ![](crops/toaster-dialog-plain-2x.png) |
+| `toaster-dialog-plain` | `webos-toaster-dialog.png` `webos-toaster-dialog-1.5.png` | 1.5× | 504x204 | 1.89% | 1.75% | 0.66% | ![](crops/toaster-dialog-plain-1_5x.png) |
+| `toaster-dialog-plain` | `webos-toaster-dialog.png` `webos-toaster-dialog-1.5.png` | 2× | 672x272 | 1.42% | 1.33% | 0.62% | ![](crops/toaster-dialog-plain-2x.png) |
+| `toaster-dialog-narrow` | `webos-toaster-dialog.png` | 1× | 436x246 | by eye |  |  | ![](crops/toaster-dialog-narrow-1x.png) |
+| `toaster-dialog-narrow` | `webos-toaster-dialog.png` | 1.5× | 654x369 | by eye |  |  | ![](crops/toaster-dialog-narrow-1_5x.png) |
+| `toaster-dialog-narrow` | `webos-toaster-dialog.png` | 2× | 872x492 | by eye |  |  | ![](crops/toaster-dialog-narrow-2x.png) |
 | `header-light` | `webos-header.png` `webos-header-1.5.png` | 1× | 336x72 | 0.00% | 0.00% | 0.10% | ![](crops/header-light-1x.png) |
 | `header-light` | `webos-header.png` `webos-header-1.5.png` | 1.5× | 504x108 | 0.88% | 0.00% | 0.27% | ![](crops/header-light-1_5x.png) |
 | `header-light` | `webos-header.png` `webos-header-1.5.png` | 2× | 672x144 | 0.66% | 0.66% | 0.19% | ![](crops/header-light-2x.png) |
