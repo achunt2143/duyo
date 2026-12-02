@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 — 2026-12-01
+
+- Version bump for Duyo `1.3.0`.
+- The Onyx IconButton demo uses the drawn More dots (`src/more.svg`) now that the pack has no image files.
+- The SlidingPane demo's views slide all the way over the ones under them (Enyo's default `peekWidth`, 0); they had
+  stopped 48px short.
+- `duyo.config.json` opens the sampler in the designer with the Onyx theme.
+
 ## 1.2.0 — 2026-11-24
 
 - Version bump for Duyo `1.2.0` (`remochi@^0.6.0`).

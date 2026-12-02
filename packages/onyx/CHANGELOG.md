@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.0 — 2026-12-01
 
 - No image files: every Onyx and webOS image (frames, header, toolbar, dividers, checkbox, slider
   knob, spinners, buttons and the rest, 37 PNGs and GIFs with their 1.5× copies) is drawn in CSS
@@ -14,6 +14,14 @@
   stylesheet does): its elements declare `content-box` themselves. Before, a labelled `RowGroup`'s
   first row rode up into the caption, and the Popup, ToggleButton, ProgressBar, Slider and
   ProgressButton came out smaller.
+- The DividerDrawer's arrow draws the rule through it with the divider's own gradient
+  (`--onyx-divider-rule`), so the two meet without a step at every pixel density.
+- Open pickers, menus, popups and tooltips use the Onyx font: a floating popup, drawn into `<body>`,
+  brings the `onyx` class with it, for pages whose `<body>` does not carry it.
+- `Toaster`, `Dialog`, `DialogPrompt` and `ModalDialog` animate out when they close (the reverse of
+  how they came in) instead of vanishing.
+- A dragged `SlidingView` reaches the end of its travel while the drag is held, so it closes against
+  the view under it with a mouse as well as on a touch screen.
 - `scripts/sprite-diff` renders each drawing beside the original at 1×, 1.5× and 2× and reports
   the differences, and checks that no specimen moves under a page-wide border-box reset.
 

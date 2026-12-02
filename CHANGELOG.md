@@ -2,6 +2,37 @@
 
 All notable changes to Duyo. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.3.0 — 2026-12-01
+
+### Onyx pack (`@duyo/onyx`, `@duyojs/duyo/onyx`)
+
+- **No image files:** all 37 PNGs and GIFs of Onyx and its webOS parts (RowGroup and dialog frames, Header,
+  Toolbar, dividers and the drawer arrow, GrabButton, sliding shadow, checkbox, slider knob, More and cancel
+  buttons, tab close buttons, grabber, gradients and spinners, with their 1.5× copies) are drawn in CSS and SVG,
+  measured from the originals, and sharp at any pixel density. Sizes and layout are unchanged. The webOS Toolbar
+  and ConfirmPrompt grain is generated noise matched to the originals' grain. `packages/onyx/scripts/sprite-diff`
+  renders every drawing beside its original at 1×, 1.5× and 2× and reports the difference.
+- **Narrower toaster dialogs:** `--onyx-dialog-max-width` (default `none`, full width as on webOS) makes the
+  webOS `Dialog` and `DialogPrompt` narrower, centred. Their outline now runs down the sides and their shadow
+  wraps round the top corners; Enyo 1.0's art cut both off, which went unseen only because the dialog was always
+  full width.
+- **Fixes:** Onyx keeps its sizes on pages that reset every element to `box-sizing: border-box` (Remochi's
+  stylesheet does; a labelled `RowGroup`'s first row rode up into its caption, and the Popup, ToggleButton,
+  ProgressBar, Slider and ProgressButton shrank). Open pickers, menus and popups use the Onyx font on pages whose
+  `<body>` has no `onyx` class. `Toaster`, `Dialog`, `DialogPrompt` and `ModalDialog` animate out when they
+  close. A dragged `SlidingView` reaches the end of its travel with a mouse. The DividerDrawer's arrow meets its
+  rule without a step at every density.
+
+### Sampler (`duyo-sampler`)
+
+- The SlidingPane demo's views slide all the way over (Enyo's default `peekWidth`); the IconButton demo uses the
+  drawn More dots; the sampler opens in the designer with the Onyx theme.
+
+### Repository
+
+- The repository root asks for `vite` `^6.0.0`, as the apps do, so npm keeps Vite 6 at the root and vitest's Vite 5
+  nested under it. A refreshed lockfile had hoisted Vite 5 instead, which broke the designer's typecheck.
+
 ## 1.2.0 — 2026-11-24
 
 ### Remochi pack (`@duyo/remochi`, `@duyojs/duyo/remochi`)

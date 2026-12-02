@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 — 2026-12-01
+
+- Version bump for Duyo `1.3.0`.
+
 ## 1.2.0 — 2026-11-24
 
 Part of Duyo 1.2.0, published as `@duyojs/duyo` (`@duyojs/duyo/remochi`; see the repository CHANGELOG).
