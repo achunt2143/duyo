@@ -1283,3 +1283,12 @@ describe('SlidingPane', () => {
 });
 
 void screen;
+
+describe('Floating popups', () => {
+  it('are drawn under an element carrying the onyx class, so they get the theme font', () => {
+    document.body.classList.remove('onyx'); // as when the app puts `onyx` on its own root
+    draw({ kind: 'onyx.Popup', floating: true, showing: true, components: [{ content: 'Hi' }] });
+    const popup = document.body.querySelector('.onyx-popup')!;
+    expect(popup.closest('.onyx')).not.toBeNull();
+  });
+});
