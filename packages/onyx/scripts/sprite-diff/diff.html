@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>sprite-diff compare</title></head>
+<body>
+<script>
+	const THRESHOLD = 16;
+	const MAG = 6; // crop magnification per device pixel (capped below)
+
+	function load(src) {
+		return new Promise((ok, fail) => {
+			const img = new Image();
+			img.onload = () => ok(img);
+			img.onerror = fail;
+			img.src = src;
+		});
+	}
+
+	function pixels(img, w, h) {
+		const c = document.createElement('canvas');
+		c.width = w; c.height = h;
+		const g = c.getContext('2d');
+		g.fillStyle = '#fff';
+		g.fillRect(0, 0, w, h);
+		g.drawImage(img, 0, 0);
+		return g.getImageData(0, 0, w, h).data;
+	}
+
+	const close = (a, i, b, j) =>
+		Math.abs(a[i] - b[j]) <= THRESHOLD && Math.abs(a[i + 1] - b[j + 1]) <= THRESHOLD && Math.abs(a[i + 2] - b[j + 2]) <= THRESHOLD;
+
+	function nearMatch(a, i, b, x, y, w, h) {
+		for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+			const xx = x + dx, yy = y + dy;
+			if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+			if (close(a, i, b, (yy * w + xx) * 4)) return true;
+		}
+		return false;
+	}
+
+	// Compares two screenshots (data URLs). Returns scores and a crop: before | after | difference.
+	window.__compare = async (beforeSrc, afterSrc) => {
+		const [ib, ia] = await Promise.all([load(beforeSrc), load(afterSrc)]);
+		const w = Math.max(ib.width, ia.width), h = Math.max(ib.height, ia.height);
+		const b = pixels(ib, w, h), a = pixels(ia, w, h);
+		const diff = new ImageData(w, h);
+		let mismatch = 0, shape = 0, sum = 0;
+		for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+			const i = (y * w + x) * 4;
+			const d = Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2]));
+			sum += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]);
+			let r = 220, g = 220, bl = 220;
+			if (d > THRESHOLD) {
+				mismatch++;
+				const isShape = !nearMatch(b, i, a, x, y, w, h) || !nearMatch(a, i, b, x, y, w, h);
+				if (isShape) { shape++; r = 255; g = 0; bl = 0; } else { r = 255; g = 200; bl = 0; }
+			} else {
+				const v = 255 - Math.min(255, d * 8);
+				r = g = bl = v;
+			}
+			diff.data[i] = r; diff.data[i + 1] = g; diff.data[i + 2] = bl; diff.data[i + 3] = 255;
+		}
+		const n = w * h;
+		const mag = Math.max(1, Math.min(MAG, Math.floor(1400 / (w * 3))));
+		const crop = document.createElement('canvas');
+		crop.width = w * 3 * mag + 8; crop.height = h * mag;
+		const g = crop.getContext('2d');
+		g.imageSmoothingEnabled = false;
+		g.fillStyle = '#888';
+		g.fillRect(0, 0, crop.width, crop.height);
+		const dc = document.createElement('canvas');
+		dc.width = w; dc.height = h;
+		dc.getContext('2d').putImageData(diff, 0, 0);
+		g.drawImage(ib, 0, 0, ib.width * mag, ib.height * mag);
+		g.drawImage(ia, w * mag + 4, 0, ia.width * mag, ia.height * mag);
+		g.drawImage(dc, (w * 2) * mag + 8, 0, w * mag, h * mag);
+		return {
+			size: `${w}x${h}`,
+			sizeMatch: ib.width === ia.width && ib.height === ia.height,
+			mismatch: mismatch / n,
+			shape: shape / n,
+			mean: sum / (n * 3 * 255),
+			crop: crop.toDataURL('image/png'),
+		};
+	};
+	window.__ready = true;
+</script>
+</body>
+</html>
