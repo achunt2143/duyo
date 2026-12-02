@@ -1045,6 +1045,66 @@ describe('Toaster, Dialog and ModalDialog', () => {
     expect(drawn(container, '.onyx-toaster')).toBeNull();
   });
 
+  it('is not display: none while it slides out, or the slide would not be seen', () => {
+    vi.useFakeTimers();
+    const { root, container } = toast({ kind: 'onyx.Dialog', name: 'd', components: [{ content: 'Hello' }] });
+    act(() => root.$['d']!.open());
+    expect(find(container, '.onyx-toaster').style.display).not.toBe('none');
+    act(() => root.$['d']!.close());
+    expect(find(container, '.onyx-toaster').classList.contains('onyx-leaving')).toBe(true);
+    expect(find(container, '.onyx-toaster').style.display).not.toBe('none');
+  });
+
+  it('a prompt fades its scrim out with it, and goes after the slide when it is answered or the scrim is tapped', () => {
+    vi.useFakeTimers();
+    const { root, container } = toast({ kind: 'onyx.DialogPrompt', name: 'p', title: 'Mood', message: 'Good day?' });
+    act(() => root.$['p']!.open());
+    fireEvent.click(find(container, '.onyx-button'));
+    expect(find(container, '.onyx-scrim').classList.contains('onyx-leaving')).toBe(true);
+    expect(find(container, '.onyx-toaster').classList.contains('onyx-leaving')).toBe(true);
+    act(() => {
+      vi.advanceTimersByTime(351);
+    });
+    expect(drawn(container, '.onyx-toaster')).toBeNull();
+    expect(drawn(container, '.onyx-scrim')).toBeNull();
+    act(() => root.$['p']!.open());
+    fireEvent.pointerDown(find(container, '.onyx-scrim'));
+    expect(find(container, '.onyx-toaster').classList.contains('onyx-leaving')).toBe(true);
+  });
+
+  it('can be opened again while it slides out, and then stays', () => {
+    vi.useFakeTimers();
+    const { root, container } = toast({ kind: 'onyx.Toaster', name: 't', components: [{ content: 'Hello' }] });
+    act(() => root.$['t']!.open());
+    act(() => root.$['t']!.close());
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
+    act(() => root.$['t']!.open());
+    expect(find(container, '.onyx-toaster').classList.contains('onyx-leaving')).toBe(false);
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(find(container, '.onyx-toaster').classList.contains('onyx-leaving')).toBe(false);
+  });
+
+  it('a modal dialog fades out and goes after 500ms, on Escape too', () => {
+    vi.useFakeTimers();
+    const { root, container } = toast({ kind: 'onyx.ModalDialog', name: 'm', caption: 'Title', components: [{ content: 'Body' }] });
+    act(() => root.$['m']!.open());
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(find(container, '.onyx-modaldialog').classList.contains('onyx-leaving')).toBe(true);
+    expect(find(container, '.onyx-scrim').classList.contains('onyx-leaving')).toBe(true);
+    act(() => {
+      vi.advanceTimersByTime(499);
+    });
+    expect(drawn(container, '.onyx-modaldialog')).not.toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(2);
+    });
+    expect(drawn(container, '.onyx-modaldialog')).toBeNull();
+  });
+
   it('says when it is opened and closed', () => {
     const log: string[] = [];
     const { root } = draw({
