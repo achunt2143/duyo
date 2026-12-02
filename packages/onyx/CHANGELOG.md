@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- No image files: every Onyx and webOS image (frames, header, toolbar, dividers, checkbox, slider
+  knob, spinners, buttons and the rest, 37 PNGs and GIFs with their 1.5× copies) is drawn in CSS
+  and SVG, measured from the originals. Sizes and layout are unchanged. The webOS Toolbar and
+  ConfirmPrompt grain is generated noise matched to the originals' grain.
+- `scripts/sprite-diff` renders each drawing beside the original at 1×, 1.5× and 2× and reports
+  the differences.
+
 ## 1.2.0 — 2026-11-24
 
 - Version bump for Duyo `1.2.0` (`remochi@^0.6.0`).

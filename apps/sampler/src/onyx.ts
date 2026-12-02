@@ -1,7 +1,8 @@
 import { kind, type Component, type ComponentDefinition, type ComponentEvent } from '@duyo/core';
 
-// The icon sprite Onyx's own icon buttons use: two states, one above the other.
-import moreIcon from '../../../packages/onyx/src/images/more.png';
+// The icon sprite Onyx's own icon buttons use: states stacked one above the other. These are the More
+// dots as @duyo/onyx draws them (its --onyx-more-toolbar-button-image).
+import moreIcon from './more.svg';
 
 /**
  * The Onyx pack, as Enyo's Onyx sampler showed it. Each section's root carries the `onyx`

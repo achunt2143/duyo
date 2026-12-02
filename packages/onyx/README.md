@@ -7,7 +7,8 @@ as `onyx.*` kinds.
 
 Onyx is the light-grey-and-dark-toolbar look of Enyo 2. This is a port of
 [enyojs/onyx](https://github.com/enyojs/onyx) 2.7.0 (Apache-2.0). Its stylesheets are ported
-from LESS to plain CSS with custom properties, its images are used as they were, and each
+from LESS to plain CSS with custom properties, its images are drawn in CSS and SVG (no image
+files, sharp at any density; `scripts/sprite-diff` checks them against the originals), and each
 control keeps the behaviour and vocabulary of the Enyo kind it comes from.
 
 It is an ordinary pack. It is built with the public `@duyojs/duyo/react` API only, depends on the
@@ -107,10 +108,10 @@ These follow Enyo, and the other packs.
 | `TabPanels` children carry a `caption` | Its children are `onyx.TabPanel`s, which have `caption`, `tooltipMsg` and `userId` |
 | `TabPanels` fades panels with its `Panels` arranger (a 350ms cross-fade) | The same cross-fade, in CSS; `animate: false` switches at once. Closing a tab destroys its panel, where Enyo left the panel for the app to remove in `onTabRemoved` |
 | `Grabber` only looks like a handle; Enyo's drag gestures do the rest | It raises `ondragstart`, `ondrag` and `ondragfinish` itself, from pointer events, with Enyo's `dx`, `dy`, `ddx`, `ddy`, `xDirection`, `yDirection`, `horizontal` and `vertical`. A drag starts after 4px, and the click that ends a drag is not a tap |
-| `RowGroup` is webOS's Enyo 1.0 kind (a rounded card of rows; Onyx 2 has `Groupbox` instead) | Ported as it was: each child is a row with guide lines, `caption` adds a rounded band, `showRow(i)` / `hideRow(i)` keep the rounding right, and an `onyx.Item` child is the row's content. The frame is drawn from the theme's own image, with its 1.5× artwork, and needs an explicit invisible `border-style` that old webOS WebKit did not |
+| `RowGroup` is webOS's Enyo 1.0 kind (a rounded card of rows; Onyx 2 has `Groupbox` instead) | Ported as it was: each child is a row with guide lines, `caption` adds a rounded band, `showRow(i)` / `hideRow(i)` keep the rounding right, and an `onyx.Item` child is the row's content. The frame is drawn in CSS to match the theme's image and its 1.5× artwork |
 | `SlidingPane`, `SlidingView` and `GrabButton` are webOS's Enyo 1.0 kinds: views that slide over one another | Ported with the same maths (a literal port of its slide positions, drag limits, over-sliding at a quarter speed, a 700ms cubic ease-out, and the last view sized to fill the rest). Differences: the pane's `view` is its `selected` index (with `getView()`, `selectViewByName()` and the rest of `Pane`'s selection methods, and `back()`); its events carry one object (`{ view, previous }`, `{ view }`, and `{ width }` for a view's `onResize`); a width is `style: 'width: 320px'` and `flex: 1` is `fit: true`; and a control is a drag handle by having the class `onyx-sliding-handler`, which a `GrabButton` does, in place of Enyo's `slidingHandler: true`. `Pane` transitions and lazy views do not apply |
 | A webOS view is a `Header`, a `Scroller` with `flex: 1` and a `Toolbar` holding a `GrabButton` | The same: `onyx.Header`, a child with `fit: true` (and `overflow: auto` to scroll), and `onyx.Toolbar` with an `onyx.GrabButton` in it. A view's client is a vertical flex box, as in Enyo 1.0, so they stack and the `fit` child fills the rest. A toolbar that has a grab button is positioned to hold it and at least 54px high. Enyo 2's `Toolbar`, `Item` and `Button` are used where webOS had its own kinds: it is the same look, but an `Item` row is 55px high where webOS's was 46px, its selected row is a brighter blue, and a `Button` is 35px high, not 28px |
-| `Header` and `Divider` are webOS's Enyo 1.0 kinds (Enyo 2's Onyx has neither) | Ported as they were: a `Header` is a row of `content`, or of children, and a child with `fit` takes what the others leave; a `Divider` is a `caption` between two rules, with an `icon` (and `iconBorderCollapse`) and children at the end. The header's image needs an explicit invisible `border-style`, like `RowGroup`'s. A `Header` can be `dark`, as the theme's `enyo-header-dark`; an `AlphaDivider` is the theme's one-letter divider for alphabetical lists |
+| `Header` and `Divider` are webOS's Enyo 1.0 kinds (Enyo 2's Onyx has neither) | Ported as they were: a `Header` is a row of `content`, or of children, and a child with `fit` takes what the others leave; a `Divider` is a `caption` between two rules, with an `icon` (and `iconBorderCollapse`) and children at the end. A `Header` can be `dark`, as the theme's `enyo-header-dark`; an `AlphaDivider` is the theme's one-letter divider for alphabetical lists |
 | `DividerDrawer` is a `Divider` over a `Drawer`, with an arrow | Ported as it was: the whole divider is the button, the arrow shows open or closed (and pressed), with `open`, `caption`, `icon`, `toggleOpen()`, `onOpenChanged` and `onOpenAnimationComplete`. With no `caption` there is no divider. The drawer is Onyx 2's `Drawer` transition, not Enyo 1.0's height animation |
 | `ConfirmPrompt` is a row with a cancel and a confirm button, the second in red | The same, with `confirmCaption`, `cancelCaption`, `onConfirm` and `onCancel`, built from Enyo 2's `Button` (`onyx-negative` is the red one) |
 | `SwipeableItem` is an item that is swiped aside to ask whether to go on (swipe to delete) | The same, from pointer events: a drag that is more across than up and down follows the pointer, and past 35% of the item's width it asks with a `ConfirmPrompt` over the item (or, without `confirmRequired`, confirms at once). `swipeable`, `allowLeft`, `confirmCaption`, `cancelCaption`, `confirmShowing`, and the events `onSwipe`, `onConfirm`, `onCancel`, `onDrag` and `onConfirmShowingChanged`, each with the `index` of the item among those beside it (Enyo gave a list row's index). The drag, the 4px start, and that the move that starts it only starts it are as in Enyo |
@@ -141,8 +142,8 @@ which belong to Enyo's *layout* library, not to Onyx. `TabPanels` is Onyx's pane
 ported; a general `Panels` would be a kind of its own in `@duyojs/duyo/layout`. Also not ported: the
 localised `DatePicker` and `TimePicker` of `enyo-ilib` (month names are English), `Popup`'s `showTransitions`, `allowDefault` and `targetPosition`, and
 `MoreToolbar`'s per-child `unmoveable`. A `RangeSlider`'s knobs stop at each other, where
-Enyo's swapped. Image paths no longer need `onyx-image-path`; Vite and other bundlers resolve
-them.
+Enyo's swapped. There are no image paths at all, so no `onyx-image-path`: the images are drawn in the
+stylesheet.
 
 ## Theming
 
@@ -200,5 +201,5 @@ kind.
 
 ## Licence
 
-Apache-2.0, like Onyx. The stylesheets and images derive from enyojs/onyx 2.7.0; see
+Apache-2.0, like Onyx. The stylesheets, and the drawings of its images, derive from enyojs/onyx 2.7.0; see
 [NOTICE](NOTICE).

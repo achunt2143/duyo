@@ -1,6 +1,6 @@
 // Header, Divider, SlidingView shadow and grab button (webos.css, sliding.css).
 export const notes = `
-- header: drawn as an SVG border-image from the 1x sprite's per-row alpha ramp (white over #ccc, grey bottom row). One SVG covers 1x and 1.5x, so the 1.5x sprite and its media query are gone.
+- header: a CSS linear-gradient border-image: the white top line, the white sheen fading over the grey through five points of the 1x sprite's per-row alpha (within 2/255), and the grey bottom line. It covers 1x and 1.5x, so the 1.5x sprite and its media query are gone.
 - divider: the 1x cap is a 4px vertical CSS gradient (transparent, #4987c0, #5aa6ec, white at 21% alpha). The 1.5x sprite is 6 device rows with its rule two device rows lower, so it has its own gradient in a 1.5dppx block. At 1.5x the rule still differs by about one device row (3% of the crop).
 - shadow: a horizontal gradient of 1px hard steps from the 1x profile (columns 6-19). The 1.5x ramp is slightly longer, so both scales use the 1x profile (shape 0%).
 - grab button: three 6px bars at x 13, 20, 27, drawn as SVG (1px rounded outline at white 10%, dark edge and centre ramps measured per row). The 1.5x sprite spaces its bars 8px wide every 10 device px, not the 1x 7px period scaled, so at 1.5x the bars sit within about half a CSS px of it (shape under 1%). One drawing serves both scales.
