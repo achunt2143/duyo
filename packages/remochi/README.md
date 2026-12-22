@@ -11,7 +11,7 @@ framework only through public exports, and is optional: nothing in `@duyojs/duyo
 `@duyojs/duyo/layout` or `@duyojs/duyo/react` knows it exists. See [docs/writing-a-pack.md](../../docs/writing-a-pack.md)
 to build one for another library.
 
-Requires `remochi` ^0.6.0, a peer dependency, so your app chooses the version:
+Requires `remochi` ^0.7.0, a peer dependency, so your app chooses the version:
 
 ```bash
 npm install @duyojs/duyo remochi
@@ -160,7 +160,7 @@ are re-exported for hand-written bindings.
 
 ## Remochi notes
 
-Found by building and testing the pack. Checked against remochi 0.6.0; the pack works
+Found by building and testing the pack. Checked against remochi 0.7.0; the pack works
 around the ones that affect it.
 
 - **`remochi.d.ts` note:** `remochi.d.ts` still declares `Dropdown.searchable`, which the source no

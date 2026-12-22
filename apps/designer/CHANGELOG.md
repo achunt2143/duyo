@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0 — 2026-12-21
+
+- Updated for Duyo 1.4.0 and `remochi@^0.7.0`. The Files and Inspector panes can be hidden, and the layout fits narrow windows.
+
 ## 1.3.0 — 2026-12-01
 
 - Version bump for Duyo `1.3.0`.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0 — 2026-12-21
+
+- Generated types for a view with no named components pass a strict lint.
+
 ## 1.3.0 — 2026-12-01
 
 - Version bump for Duyo `1.3.0`.

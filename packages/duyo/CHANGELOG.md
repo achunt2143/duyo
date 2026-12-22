@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 — 2026-12-21
+
+Release of `@duyojs/duyo` for Remochi 0.7 (`remochi@^0.7.0`): eight new kinds in the Remochi pack, accessible names on
+the controls themselves, and Header children. See the repository
+[CHANGELOG.md](https://github.com/achunt2143/duyo/blob/main/CHANGELOG.md) for full details.
+
 ## 1.3.0 — 2026-12-01
 
 Release of `@duyojs/duyo` for the Onyx pack (`@duyojs/duyo/onyx`): every Onyx and webOS image is now drawn in
