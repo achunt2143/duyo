@@ -1,5 +1,6 @@
 import '@duyo/onyx/css';
 import '@duyo/remochi/css';
+import './responsive.css';
 
 import { createRuntime } from '@duyo/core';
 import { renderInto } from '@duyo/react';

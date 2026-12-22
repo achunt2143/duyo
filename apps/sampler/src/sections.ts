@@ -21,7 +21,7 @@ export interface SectionInfo {
 export const SECTIONS: SectionInfo[] = [
   { key: 'buttons', title: 'Buttons', subtitle: 'Button, ViewSelectButton, Toggle, Checkbox, Radio', kind: 'Sampler.Buttons' },
   { key: 'fields', title: 'Fields', subtitle: 'Input, TextArea, RichText, Dropdown, NumberInput, Slider, DateInput', kind: 'Sampler.Fields' },
-  { key: 'display', title: 'Display', subtitle: 'ProgressBar, Spinner, Badge, Avatar, Header, Subheader, Divider, NubbinDivider', kind: 'Sampler.Display' },
+  { key: 'display', title: 'Display', subtitle: 'ProgressBar, Spinner, Badge, Avatar, Header, Subheader, Divider, WordDivider, NubbinDivider', kind: 'Sampler.Display' },
   { key: 'lists', title: 'Lists and data', subtitle: 'List, Item, ListItem, GridList, Table, Pagination', kind: 'Sampler.Lists' },
   { key: 'panels', title: 'Panels', subtitle: 'RepanelStack, Repanel, FloatingPanel (shape and fullBleed), Collapsable', kind: 'Sampler.Panels' },
   { key: 'peeks', title: 'Type and peeks', subtitle: 'Label, Header size, RepanelStack keepPast and upcoming, Repanel hint and doors', kind: 'Sampler.Peeks' },
@@ -155,6 +155,8 @@ kind({
     { kind: 'remochi.Subheader', content: 'A Subheader' },
     caption('Divider'),
     { kind: 'remochi.Divider' },
+    caption('WordDivider'),
+    { kind: 'remochi.WordDivider', content: 'Earlier' },
     caption('NubbinDivider'),
     { kind: 'remochi.NubbinDivider', nubbin: 'up' },
     { kind: 'remochi.NubbinDivider', nubbin: 'down', nubbinOffset: '25%' },

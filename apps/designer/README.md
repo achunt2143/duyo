@@ -94,7 +94,7 @@ the rest of a Remochi app:
 | Document tabs, mode, inspector and explorer tabs | `ViewSelectButton` |
 | Fields | `Input`, `Dropdown`, `Checkbox`, `TextArea` |
 | Questions | `Dialog` |
-| Titles and separators | `Subheader`, `Divider`, `NubbinDivider` |
+| Titles and separators | `Subheader`, `Divider`, `WordDivider`, `NubbinDivider` |
 
 Why two kinds of row: an `Item` is a card, which suits a few rich rows, but in a long or nested list the cards
 nest and crowd (an outline went from 8 rows to about 16 in the same pane with `ListItem`s). Colours (the

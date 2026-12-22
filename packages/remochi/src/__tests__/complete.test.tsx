@@ -50,9 +50,36 @@ describe('controls whose Remochi API grew', () => {
     expect(root.$.large).toBeDefined();
   });
 
+  it('keeps a controlled Radio on the saved value until its owner accepts a change', () => {
+    const picked = vi.fn();
+    const { root } = screenWith([
+      { kind: 'remochi.Radio', name: 'first', group: 'theme', controlled: true, checked: true, content: 'Light' },
+      { kind: 'remochi.Radio', name: 'second', group: 'theme', controlled: true, content: 'Dark', onChange: 'picked' },
+    ], { picked });
+    const light = screen.getByRole('radio', { name: 'Light' }) as HTMLInputElement;
+    const dark = screen.getByRole('radio', { name: 'Dark' }) as HTMLInputElement;
+    fireEvent.click(screen.getByText('Dark'));
+    expect(picked).toHaveBeenCalledTimes(1);
+    expect(light.checked).toBe(true);
+    expect(dark.checked).toBe(false);
+    act(() => { root.$.first.setChecked(false); root.$.second.setChecked(true); });
+    expect(dark.checked).toBe(true);
+    expect(light.checked).toBe(false);
+  });
+
   it('Button passes htmlType through now that Remochi supports it', () => {
     const { container } = screenWith([{ kind: 'remochi.Button', content: 'Send', htmlType: 'submit' }]);
     expect(container.querySelector('button')!.getAttribute('type')).toBe('submit');
+  });
+
+  it('leaves badge ink to the theme and honours explicit overrides', () => {
+    const { container } = screenWith([
+      { kind: 'remochi.Badge', content: '7' },
+      { kind: 'remochi.Badge', content: '3', color: 'navy' },
+    ]);
+    const [automatic, custom] = container.querySelectorAll<HTMLElement>('.mochi-badge-inner');
+    expect(automatic!.style.color).toContain('--mochi-primary-text');
+    expect(custom!.style.color).toBe('navy');
   });
 
   it('Badge shows a count', () => {
@@ -311,4 +338,56 @@ describe('overlays, media and rich text', () => {
     expect(root.$.notes!.value).toBe('<b>hi</b>');
     expect(typed.mock.calls[0]![1]).toMatchObject({ value: '<b>hi</b>' });
   });
+});
+
+describe('Remochi action hosts', () => {
+  it('activates interactive rows once and keeps accessory controls independent', () => {
+    const picked = vi.fn();
+    const { container } = screenWith([
+      { kind: 'remochi.Item', interactive: true, variant: 'plain', content: 'Entry', ontap: 'picked' },
+      { kind: 'remochi.Item', interactive: true, disabled: true, title: 'Offline', ontap: 'picked' },
+      { kind: 'remochi.Item', title: 'Sound', childrenPlacement: 'right', components: [{ kind: 'remochi.Toggle' }] },
+    ], { picked });
+    const entry = screen.getByRole('button', { name: 'Entry' });
+    fireEvent.keyDown(entry, { key: 'Enter' });
+    expect(picked).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByText('Offline'));
+    expect(picked).toHaveBeenCalledTimes(1);
+    const accessory = container.querySelector('.mochi-item-right')!;
+    expect(accessory.firstElementChild).toBeTruthy();
+    expect(accessory.closest('[role="button"]')).toBeNull();
+  });
+
+  it('keeps filter counts, path state and disabled targets on the real controls', () => {
+    const picked = vi.fn();
+    screenWith([
+      { kind: 'remochi.FilterButton', content: 'Today', active: true, count: 0 },
+      { kind: 'remochi.Breadcrumb', content: 'Home', current: true },
+      { kind: 'remochi.ToolButton', content: 'Clear', disabled: true, ontap: 'picked' },
+      { kind: 'remochi.IndexBar', items: [{ value: 'A', disabled: true }, { value: 'B' }], onSelect: 'picked' },
+    ], { picked });
+    expect(screen.getByRole('button', { name: 'Today 0' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Home' }).getAttribute('aria-current')).toBe('page');
+    fireEvent.click(screen.getByText('Clear'));
+    fireEvent.click(screen.getByText('A'));
+    expect(picked).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText('B'));
+    expect(picked.mock.calls[0]![1]).toMatchObject({ value: 'B' });
+  });
+});
+
+it('places a single live accessible name on each wrapped control', () => {
+  const { root, container } = screenWith([
+    { kind: 'remochi.Button', name: 'remove', content: 'Remove', attributes: { 'aria-label': 'Remove app' } },
+    { kind: 'remochi.Toggle', attributes: { 'aria-label': 'Startup sound' } },
+    { kind: 'remochi.Dropdown', attributes: { 'aria-label': 'Lock after' } },
+    { kind: 'remochi.Slider', compact: true, attributes: { 'aria-label': 'Volume' } },
+  ]);
+  expect(screen.getByRole('switch', { name: 'Startup sound' })).toBeTruthy();
+  expect(screen.getByRole('combobox', { name: 'Lock after' })).toBeTruthy();
+  expect(screen.getByRole('slider', { name: 'Volume' }).querySelector('canvas')).toBeNull();
+  const button = screen.getByRole('button', { name: 'Remove app' });
+  act(() => root.$.remove!.setAttributes({ 'aria-label': 'Remove Notes' }));
+  expect(screen.getByRole('button', { name: 'Remove Notes' })).toBe(button);
+  expect(container.querySelectorAll('[aria-label="Remove Notes"]')).toHaveLength(1);
 });

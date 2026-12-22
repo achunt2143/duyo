@@ -39,6 +39,7 @@ import {
   type TreeEntry,
 } from './files.js';
 import { inspectorContents, parseLoose, suggestedHandler, valueFrom, type InspectorTab } from './inspector.js';
+import { togglePane, type PaneVisibility } from './panes.js';
 import { ViewDocument, childrenOf, nodeAt, outline, parsePath, pathKey, samePath, type Json, type Path } from './model.js';
 import { buildPreview, type Preview } from './preview.js';
 import { registry, renderer } from './setup.js';
@@ -91,6 +92,7 @@ interface State {
   clipboard: Json[];
   runRevision: number;
   sizes: Sizes;
+  panes: PaneVisibility;
   /** Size at the start of the drag in progress. */
   dragStart: number;
   /** Settles the dialog that is open, if one is. */
@@ -853,6 +855,7 @@ export default view(
         clipboard: [],
         runRevision: 0,
         sizes: loadSizes(),
+        panes: { files: true, inspector: true },
         dragStart: 0,
         answer: undefined,
       });
@@ -871,6 +874,18 @@ export default view(
         return { container: isContainer(node, path.length === 0), horizontal: isHorizontal(parent, path.length === 1) };
       };
 
+      // Preserve the splitter widths and the mounted controls when switching
+      // between wide, laptop and compact layouts.
+      const wide = window.matchMedia('(min-width: 1240px)');
+      const laptop = window.matchMedia('(min-width: 850px)');
+      const adapt = () => {
+        if (this.destroyed) return;
+        st(this).panes = { files: laptop.matches, inspector: wide.matches };
+        this.showPanes();
+      };
+      wide.addEventListener('change', adapt);
+      laptop.addEventListener('change', adapt);
+      adapt();
       applySizes(this);
       this.$.palette['kinds'] = palette;
       this.$.palette.setRevision(1);
@@ -1060,6 +1075,30 @@ export default view(
 
     browseResized(_sender, event) {
       resize(this, 'browse', event, 1, 120, Math.max(160, window.innerHeight - 320));
+    },
+
+    showPanes() {
+      const { files, inspector } = st(this).panes;
+      this.$.explorer.setShowing(files);
+      this.$.explorerSplit.setShowing(files);
+      this.$.inspectorColumn.setShowing(inspector);
+      this.$.inspectorSplit.setShowing(inspector);
+      this.$.filesToggle.setAttributes({ 'aria-pressed': files, 'aria-label': 'Files pane' });
+      this.$.inspectorToggle.setAttributes({ 'aria-pressed': inspector, 'aria-label': 'Inspector pane' });
+    },
+
+    toggleFiles() {
+      const state = st(this);
+      state.panes = togglePane(state.panes, 'files');
+      if (state.panes.files && window.innerWidth < 1240) state.panes.inspector = false;
+      this.showPanes();
+    },
+
+    toggleInspector() {
+      const state = st(this);
+      state.panes = togglePane(state.panes, 'inspector');
+      if (state.panes.inspector && window.innerWidth < 1240) state.panes.files = false;
+      this.showPanes();
     },
 
     tabActivated(_sender, event) {

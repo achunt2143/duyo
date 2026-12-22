@@ -120,7 +120,8 @@ describe('generateTypes', () => {
 
   it('copes with a view that names nothing', () => {
     const empty = generateTypes({ name: 'X' }, 'X.view.json');
-    expect(empty).toContain('export type Named = {};');
+    expect(empty).not.toContain('Instance');
+    expect(empty).toContain('export type Named = Record<never, never>;');
     expect(empty).toContain('export type Handlers = never;');
   });
 

@@ -139,8 +139,10 @@ export const buttons: PackEntry[] = [
   adapt({
     name: 'remochi.Button',
     component: R.Button,
+    forwardAriaLabel: true,
     published: {
       variant: { default: 'normal', allowed: [...VARIANTS, 'dropdown'] },
+      expanded: undefined,
       htmlType: { default: 'button', allowed: ['button', 'submit', 'reset'] },
       appearance: { default: 'caps', allowed: ['caps', 'drop'] },
       disabled: false,
@@ -149,10 +151,54 @@ export const buttons: PackEntry[] = [
     props: (node, ctx): Props => ({
       type: node.variant,
       htmlType: node.htmlType,
+      'aria-expanded': node.expanded,
       appearance: node.appearance,
       disabled: node.disabled,
       children: label(node, ctx),
     }),
+  }),
+
+  adapt({
+    name: 'remochi.FilterButton',
+    component: R.FilterButton,
+    host: 'props',
+    published: { active: false, count: undefined, appearance: { default: 'soft', allowed: ['soft', 'line'] }, disabled: false },
+    props: (node, ctx): Props => ({
+      active: node.active, count: node.count, appearance: node.appearance,
+      disabled: node.disabled, children: label(node, ctx),
+    }),
+  }),
+  adapt({
+    name: 'remochi.TileButton',
+    component: R.TileButton,
+    host: 'props',
+    published: { size: undefined, caption: undefined, disabled: false },
+    props: (node, ctx): Props => ({
+      size: node.size, caption: node.caption, disabled: node.disabled, children: label(node, ctx),
+    }),
+  }),
+  adapt({
+    name: 'remochi.ToolButton',
+    component: R.ToolButton,
+    host: 'props',
+    published: { size: 30, disabled: false },
+    props: (node, ctx): Props => ({ size: node.size, disabled: node.disabled, children: label(node, ctx) }),
+  }),
+  adapt({
+    name: 'remochi.Breadcrumb',
+    component: R.Breadcrumb,
+    host: 'props',
+    published: { first: false, current: false, disabled: false },
+    props: (node, ctx): Props => ({
+      first: node.first, current: node.current, disabled: node.disabled, children: label(node, ctx),
+    }),
+  }),
+  adapt({
+    name: 'remochi.IndexBar',
+    component: R.IndexBar,
+    published: { items: [] },
+    events: { onSelect: '' },
+    props: (node): Props => ({ items: node.items, onSelect: (value: string) => node.doSelect({ value }) }),
   }),
 
   adapt({
@@ -190,6 +236,7 @@ export const buttons: PackEntry[] = [
   adapt({
     name: 'remochi.Toggle',
     component: R.Toggle,
+    forwardAriaLabel: true,
     published: {
       value: false,
       disabled: false,
@@ -217,6 +264,7 @@ export const buttons: PackEntry[] = [
   adapt({
     name: 'remochi.Checkbox',
     component: R.Checkbox,
+    forwardAriaLabel: true,
     published: {
       checked: false,
       disabled: false,
@@ -244,9 +292,10 @@ export const buttons: PackEntry[] = [
     name: 'remochi.Radio',
     component: R.Radio,
     // `name` is the Duyo component's own identity, so the radio group is `group`.
-    published: { group: '', value: '', checked: false, disabled: false },
+    published: { group: '', value: '', checked: false, disabled: false, controlled: false },
     events: { onChange: '' },
-    hostStyle: { display: 'inline-block' },
+    // Radio forwards host attributes to its label, making the entire target clickable.
+    host: 'props',
     props: (node, ctx): Props => ({
       name: node.group || undefined,
       value: node.value,
@@ -254,7 +303,8 @@ export const buttons: PackEntry[] = [
       disabled: node.disabled,
       children: label(node, ctx),
       onChange: () => {
-        node.setChecked(true);
+        // A controlled group waits for its owner to accept the requested value.
+        if (!node.controlled) node.setChecked(true);
         node.doChange({ value: node.value, checked: true });
       },
     }),
@@ -305,6 +355,7 @@ export const fields: PackEntry[] = [
   adapt({
     name: 'remochi.TextArea',
     component: R.TextArea,
+    forwardAriaLabel: true,
     published: { value: '', placeholder: '', disabled: false, defaultFocus: false, minHeight: 50, rows: 4 },
     props: (node): Props => ({
       value: node.value,
@@ -345,6 +396,7 @@ export const fields: PackEntry[] = [
   adapt({
     name: 'remochi.Dropdown',
     component: R.Dropdown,
+    forwardAriaLabel: true,
     published: {
       options: [],
       value: undefined,
@@ -397,13 +449,15 @@ export const fields: PackEntry[] = [
   adapt({
     name: 'remochi.Slider',
     component: R.Slider,
-    published: { value: 50, min: 0, max: 100, step: 1, color: undefined, width: '320px' },
+    forwardAriaLabel: true,
+    published: { value: 50, min: 0, max: 100, step: 1, compact: false, color: undefined, width: '320px' },
     events: { onChange: '' },
     props: (node): Props => ({
       value: node.value,
       min: node.min,
       max: node.max,
       step: node.step,
+      compact: node.compact,
       color: node.color,
       width: node.width,
       onChange: change(node, 'value'),
@@ -413,6 +467,7 @@ export const fields: PackEntry[] = [
   adapt({
     name: 'remochi.DateInput',
     component: R.DateInput,
+    forwardAriaLabel: true,
     published: {
       value: undefined,
       label: undefined,
@@ -469,7 +524,8 @@ export const display: PackEntry[] = [
       variant: { default: 'default', allowed: ['default', 'success', 'warning', 'error', 'danger', 'info'] },
       count: undefined,
       background: undefined,
-      color: '#ffffff',
+      // Let the theme pair badge ink with its fill unless the app chooses both.
+      color: '',
     },
     hostStyle: { display: 'inline-block' },
     props: (node, ctx): Props => ({
@@ -478,7 +534,7 @@ export const display: PackEntry[] = [
       variant: node.variant,
       count: node.count,
       background: node.background,
-      color: node.color,
+      color: node.color || undefined,
     }),
   }),
 
@@ -487,14 +543,15 @@ export const display: PackEntry[] = [
     component: R.Avatar,
     // Remochi's `name` is the Duyo component's own identity, so the initials and accessible name are the
     // `content`; an `icon` is a Duyo child, drawn when there is no image and no `content`.
-    published: { src: '', alt: '', size: { default: 'md', allowed: ['sm', 'md', 'lg', 'xl'] } },
-    hostStyle: { display: 'inline-block' },
+    published: { src: '', alt: '', initials: undefined, pixels: undefined, size: { default: 'md', allowed: ['sm', 'md', 'lg', 'xl'] } },
+    host: 'props',
     props: (node, ctx): Props => ({
+      initials: node.initials,
       src: node.src || undefined,
       alt: node.alt || undefined,
       name: node.content !== '' ? node.content : undefined,
       icon: ctx.childNodes.length > 0 ? ctx.children : undefined,
-      size: node.size,
+      size: node.pixels ?? node.size,
     }),
   }),
 
@@ -524,6 +581,13 @@ export const display: PackEntry[] = [
     published: { orientation: { default: 'horizontal', allowed: ORIENTATIONS }, thickness: 4 },
     host: 'props',
     props: (node): Props => ({ orientation: node.orientation, thickness: node.thickness }),
+  }),
+
+  adapt({
+    name: 'remochi.WordDivider',
+    component: R.WordDivider,
+    host: 'props',
+    props: (node): Props => ({ content: node.content }),
   }),
 
   adapt({
@@ -560,32 +624,39 @@ export const lists: PackEntry[] = [
   adapt({
     name: 'remochi.Item',
     component: R.Item,
+    // A passive item can contain independent actions. Only an explicitly
+    // interactive row should receive the tap and keyboard focus itself.
+    host: (node) => node.interactive ? 'props' : 'wrap',
     published: {
+      interactive: false,
+      childrenPlacement: { default: 'body', allowed: ['body', 'right'] },
       title: undefined,
       subtitle: undefined,
+      iconLabel: undefined,
       icon: undefined,
       rightContent: undefined,
       selected: false,
       disabled: false,
       hoverable: true,
-      variant: { default: 'default', allowed: ['default', 'compact', 'detailed'] },
+      variant: { default: 'default', allowed: ['default', 'compact', 'detailed', 'plain'] },
     },
     events: { onIconTap: '' },
     props: (node, ctx): Props => ({
-      children: label(node, ctx),
+      children: node.childrenPlacement === 'right' ? undefined : label(node, ctx),
       title: node.title,
       subtitle: node.subtitle,
       icon: node.icon,
-      rightContent: node.rightContent,
+      rightContent: node.childrenPlacement === 'right' ? ctx.children : node.rightContent,
       selected: node.selected,
       disabled: node.disabled,
       hoverable: node.hoverable,
       variant: node.variant,
-      onIconClick: (event: { stopPropagation?: () => void }) => {
+      iconLabel: node.iconLabel,
+      onIconClick: node.handles('onIconTap') ? (event: { stopPropagation?: () => void }) => {
         // The icon has its own event; it is not also a tap on the item.
         event.stopPropagation?.();
         node.doIconTap({});
-      },
+      } : undefined,
     }),
   }),
 
@@ -786,11 +857,12 @@ export const panels: PackEntry[] = [
   adapt({
     name: 'remochi.Collapsable',
     component: R.Collapsable,
-    published: { title: undefined, expanded: false },
+    published: { title: undefined, expanded: false, headerless: false },
     events: { onToggle: '' },
     props: (node): Props => ({
       title: node.title,
       isOpen: node.expanded,
+      headerless: node.headerless,
       onToggle: (expanded: boolean) => {
         node.setExpanded(expanded);
         node.doToggle({ expanded });
@@ -919,6 +991,13 @@ export const menus: PackEntry[] = [
 
 export const overlays: PackEntry[] = [
   adapt({
+    name: 'remochi.DialogSurface',
+    component: R.DialogSurface,
+    host: 'props',
+    published: { title: '', size: { default: 'default', allowed: ['small', 'default', 'large'] }, tone: { default: 'normal', allowed: ['normal', 'warning', 'error'] } },
+    props: (node, ctx): Props => ({ title: node.title, tone: node.tone, size: node.size, children: label(node, ctx) }),
+  }),
+  adapt({
     name: 'remochi.Dialog',
     component: R.Dialog,
     published: {
@@ -1036,13 +1115,26 @@ function withSteps(entry: PackEntry): PackEntry {
 }
 
 export const flow: PackEntry[] = [
+  adapt({
+    name: 'remochi.WizardText',
+    component: R.WizardText,
+    host: 'props',
+    published: { part: { default: 'title', allowed: ['title', 'description'] } },
+    props: (node, ctx): Props => ({ part: node.part, children: label(node, ctx) }),
+  }),
   withSteps(adapt({
     name: 'remochi.Wizard',
     component: R.Wizard,
-    published: { showStepNumbers: true, allowSkip: false, completedSteps: undefined, step: 0 },
+    published: {
+      showStepNumbers: true, allowSkip: false, completedSteps: undefined, step: 0,
+      finishLabel: 'Finish',
+      finishVariant: { default: 'normal', allowed: ['normal', 'warning', 'affirmative', 'blue'] },
+    },
     events: { onComplete: '', onCancel: '', onStepChange: '', onCompletedStepsChange: '' },
     props: (node, ctx): Props => ({
       showStepNumbers: node.showStepNumbers,
+      finishLabel: node.finishLabel,
+      finishVariant: node.finishVariant,
       allowSkip: node.allowSkip,
       completedSteps: node.completedSteps,
       step: node.step,

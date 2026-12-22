@@ -29,6 +29,34 @@ function withHandlers(component: ComponentDefinition, heard: Record<string, Retu
     });
 }
 
+describe('item actions', () => {
+  it('lets the icon, title and whitespace activate the same row', () => {
+    const tapped = vi.fn();
+    const { container } = mount({ kind: 'App.Screen' }, remochiPack, withHandlers(
+      { kind: 'remochi.Item', title: 'Home', icon: 'house', ontap: 'tapped' }, { tapped },
+    ));
+    expect(container.querySelector('.mochi-item-icon')?.getAttribute('role')).toBeNull();
+    fireEvent.click(screen.getByText('house'));
+    fireEvent.click(screen.getByText('Home'));
+    fireEvent.click(container.querySelector('.mochi-item')!);
+    expect(tapped).toHaveBeenCalledTimes(3);
+  });
+
+  it('keeps an explicitly handled icon separate from the row', () => {
+    const tapped = vi.fn();
+    const starred = vi.fn();
+    mount({ kind: 'App.Screen' }, remochiPack, withHandlers(
+      { kind: 'remochi.Item', title: 'Home', icon: 'star', ontap: 'tapped', onIconTap: 'starred' },
+      { tapped, starred },
+    ));
+    fireEvent.click(screen.getByText('star'));
+    expect(starred).toHaveBeenCalledTimes(1);
+    expect(tapped).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText('Home'));
+    expect(tapped).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('buttons and toggles', () => {
   it('draws content as the label and taps through the wrapper', () => {
     const tapped = vi.fn();
@@ -561,6 +589,25 @@ describe('theming and layout', () => {
     act(() => root.setSize('header'));
     expect(header.className).not.toContain('display');
     expect(mount({ kind: 'remochi.Header', size: 'huge' }).runtime.diagnostics.map((d) => d.code)).toContain('DUYO_PROP_002');
+  });
+
+  it('names a divider from its visible words and updates the name with the content', () => {
+    const { root } = mount({ kind: 'remochi.WordDivider', content: 'Earlier' });
+    expect(screen.getByRole('separator', { name: 'Earlier' }).textContent).toBe('Earlier');
+    act(() => root.setContent('Last month'));
+    expect(screen.getByRole('separator', { name: 'Last month' }).textContent).toBe('Last month');
+    act(() => root.setContent(''));
+    expect(screen.queryByRole('separator')).toBeNull();
+  });
+
+  it('describes the actual disclosure and writing field', () => {
+    const { root } = mount({ kind: 'remochi.Button', content: 'Groups', expanded: false });
+    const button = screen.getByRole('button', { name: 'Groups' });
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    act(() => root.set('expanded', true));
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    mount({ kind: 'remochi.TextArea', attributes: { 'aria-label': 'Note body' } });
+    expect(screen.getByRole('textbox', { name: 'Note body' }).tagName).toBe('TEXTAREA');
   });
 
   it('Label draws its content as a heading', () => {

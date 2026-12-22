@@ -10,6 +10,10 @@ export type Named = {
   /** duyo.Control */
   status: Instance<"duyo.Control">;
   /** remochi.Button */
+  filesToggle: Instance<"remochi.Button">;
+  /** remochi.Button */
+  inspectorToggle: Instance<"remochi.Button">;
+  /** remochi.Button */
   undoButton: Instance<"remochi.Button">;
   /** remochi.Button */
   redoButton: Instance<"remochi.Button">;
@@ -90,7 +94,7 @@ export type Named = {
 };
 
 /** Handlers the spec names. The code-behind must implement every one. */
-export type Handlers = 'browseResized' | 'canvasDrop' | 'codeEdited' | 'commitChanges' | 'deleteFile' | 'deviceChanged' | 'dialogAction' | 'dialogCancelled' | 'dialogClosed' | 'dialogConfirmed' | 'explorerResized' | 'fileOpened' | 'gitAction' | 'help' | 'inspectorResized' | 'inspectorTabChanged' | 'jsonEdited' | 'leftTabChanged' | 'modeChanged' | 'newFolder' | 'newView' | 'openRunWindow' | 'paletteAdd' | 'picked' | 'pickerChose' | 'pickerDoubled' | 'pickerWent' | 'projectAction' | 'projectMenu' | 'projectMenuClosed' | 'pushChanges' | 'redo' | 'reloadRun' | 'renameFile' | 'rotate' | 'save' | 'saveAll' | 'tabActivated' | 'tabClosed' | 'themeChanged' | 'treeAction' | 'treeDroppedKind' | 'treeMoved' | 'treeSelected' | 'undo' | 'zoomChanged';
+export type Handlers = 'browseResized' | 'canvasDrop' | 'codeEdited' | 'commitChanges' | 'deleteFile' | 'deviceChanged' | 'dialogAction' | 'dialogCancelled' | 'dialogClosed' | 'dialogConfirmed' | 'explorerResized' | 'fileOpened' | 'gitAction' | 'help' | 'inspectorResized' | 'inspectorTabChanged' | 'jsonEdited' | 'leftTabChanged' | 'modeChanged' | 'newFolder' | 'newView' | 'openRunWindow' | 'paletteAdd' | 'picked' | 'pickerChose' | 'pickerDoubled' | 'pickerWent' | 'projectAction' | 'projectMenu' | 'projectMenuClosed' | 'pushChanges' | 'redo' | 'reloadRun' | 'renameFile' | 'rotate' | 'save' | 'saveAll' | 'tabActivated' | 'tabClosed' | 'themeChanged' | 'toggleFiles' | 'toggleInspector' | 'treeAction' | 'treeDroppedKind' | 'treeMoved' | 'treeSelected' | 'undo' | 'zoomChanged';
 
 /** `this` inside the code-behind. */
 export type Self = ViewComponent<Named>;
