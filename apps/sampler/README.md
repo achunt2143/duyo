@@ -16,7 +16,7 @@ Then open http://localhost:5190.
 | --- | --- |
 | Buttons | Button, ViewSelectButton, Toggle, Checkbox, Radio |
 | Fields | Input, TextArea, RichText, Dropdown, NumberInput, Slider, DateInput |
-| Display | ProgressBar, Spinner, Badge, Header, Subheader, Divider, NubbinDivider |
+| Display | ProgressBar, Spinner, Badge, Header, Subheader, Divider, WordDivider, NubbinDivider |
 | Lists and data | List, ListHeader, ListItem, Item, GridList, GridListImageItem, Table, Pagination |
 | Panels | RepanelStack, Repanel, FloatingPanel, Collapsable and its parts |
 | Menus and overlays | SlidingMenu and its parts, Dialog (confirm, prompt, alert, custom actions), PopupPanel |

@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.4.0 — 2026-12-21
+
+Part of Duyo 1.4.0, published as `@duyojs/duyo` (`@duyojs/duyo/remochi`; see the repository CHANGELOG).
+
+- **Requires `remochi` `^0.7.0`.** The new kinds use components that earlier versions do not have.
+- **New kinds:** `remochi.ToolButton`, `remochi.TileButton`, `remochi.FilterButton`, `remochi.Breadcrumb`,
+  `remochi.IndexBar` (raises `onSelect` with `{ value }`), `remochi.WordDivider`, `remochi.DialogSurface` and
+  `remochi.WizardText`.
+- **New properties:** `Avatar.initials` / `pixels`, `Button.expanded`, `Collapsable.headerless`, `Item.interactive` /
+  `childrenPlacement` / `iconLabel` / `variant: 'plain'`, `Radio.controlled`, `Slider.compact`, `Wizard.finishLabel` /
+  `finishVariant`, and `Label.as`.
+- `remochi.Header` renders nested components on the baseline beside its `content`, also when it is a Repanel's first
+  Header reaching a peek.
+- An `aria-label` in a kind's `attributes` reaches the control itself, not the element around it.
+- An `Item`'s icon is part of the row unless `onIconTap` is handled. An `Item` can hold a switch or another action
+  without taking its taps. A `Badge` leaves its ink to the theme unless `color` is set.
+
 ## 1.3.0 — 2026-12-01
 
 - Version bump for Duyo `1.3.0`.

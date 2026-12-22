@@ -1,5 +1,6 @@
 import '@duyo/onyx/css';
 import '@duyo/remochi/css';
+import './sampler.css';
 
 import { createRuntime, defaultKindRegistry } from '@duyo/core';
 import { createOnyxPack } from '@duyo/onyx';

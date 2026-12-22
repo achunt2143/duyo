@@ -298,7 +298,7 @@ function Outline({ box, solid }: { box: Box; solid: boolean }) {
             font: '11px/18px ui-monospace, monospace',
             padding: '0 6px',
             background: colour,
-            color: 'var(--mochi-button-text, #000)',
+            color: '#132735',
             whiteSpace: 'nowrap',
           }}
         >

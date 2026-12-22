@@ -1,0 +1,15 @@
+/* Keep the editing canvas independent of the preview's theme and scale. */
+.designer-toolbar .mochi-button { font-size: 1rem; }
+.designer-toolbar [aria-pressed="true"] { color: var(--mochi-accent); }
+.designer-toolbar [aria-pressed="true"] .mochi-bracket-left,
+.designer-toolbar [aria-pressed="true"] .mochi-bracket-right { color: var(--mochi-accent); }
+@media (max-width: 1090px) {
+  .designer-toolbar { flex-wrap: wrap; }
+  .designer-brand { font-size: 16px !important; }
+  .designer-status { flex-basis: 100% !important; order: 2; }
+  .designer-inspector { max-width: 36vw; }
+  .designer-explorer { max-width: 30vw; }
+}
+@media (max-width: 680px) {
+  .designer-inspector, .designer-explorer { max-width: 55vw; }
+}

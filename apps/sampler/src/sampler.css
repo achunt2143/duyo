@@ -1,0 +1,25 @@
+/* The sample app keeps the same obvious focus cue in both themes and on every pack. */
+:where(button, a, input, textarea, select, [role="button"], [role="tab"], [tabindex]):focus-visible {
+  outline: 3px solid var(--mochi-focus-ring, var(--mochi-primary, #357099)) !important;
+  outline-offset: 3px !important;
+  z-index: 2;
+}
+@media (max-width: 720px) {
+  .sampler-nav { width: clamp(132px, 34vw, 210px) !important; }
+}
+@media (max-width: 480px) {
+  .sampler-nav { width: 116px !important; }
+}
+
+/* Keep section names legible as space tightens. */
+.sampler-nav .mochi-item-title,
+.sampler-nav .mochi-item-subtitle {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.sampler-nav .mochi-item-subtitle { line-height: 1.35; }
+.sampler-nav .mochi-item:focus-visible { outline-offset: -3px !important; }
+@media (max-width: 720px) {
+  .sampler-nav .mochi-item { padding-inline: 10px; }
+  .sampler-nav .mochi-item-subtitle { display: none; }
+}

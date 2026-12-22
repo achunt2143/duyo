@@ -9,6 +9,12 @@ export interface Remochi_Avatar extends ControlMembers {
   alt: string;
   getAlt: () => string;
   setAlt: (value: string) => void;
+  initials: unknown;
+  getInitials: () => unknown;
+  setInitials: (value: unknown) => void;
+  pixels: unknown;
+  getPixels: () => unknown;
+  setPixels: (value: unknown) => void;
   size: "sm" | "md" | "lg" | "xl";
   getSize: () => ("sm" | "md" | "lg" | "xl");
   setSize: (value: "sm" | "md" | "lg" | "xl") => void;
@@ -30,11 +36,27 @@ export interface Remochi_Badge extends ControlMembers {
   setColor: (value: string) => void;
 }
 
+/** remochi.Breadcrumb */
+export interface Remochi_Breadcrumb extends ControlMembers {
+  first: boolean;
+  getFirst: () => boolean;
+  setFirst: (value: boolean) => void;
+  current: boolean;
+  getCurrent: () => boolean;
+  setCurrent: (value: boolean) => void;
+  disabled: boolean;
+  getDisabled: () => boolean;
+  setDisabled: (value: boolean) => void;
+}
+
 /** remochi.Button */
 export interface Remochi_Button extends ControlMembers {
   variant: "normal" | "warning" | "affirmative" | "blue" | "dropdown";
   getVariant: () => ("normal" | "warning" | "affirmative" | "blue" | "dropdown");
   setVariant: (value: "normal" | "warning" | "affirmative" | "blue" | "dropdown") => void;
+  expanded: unknown;
+  getExpanded: () => unknown;
+  setExpanded: (value: unknown) => void;
   htmlType: "button" | "submit" | "reset";
   getHtmlType: () => ("button" | "submit" | "reset");
   setHtmlType: (value: "button" | "submit" | "reset") => void;
@@ -80,6 +102,9 @@ export interface Remochi_Collapsable extends ControlMembers {
   expanded: boolean;
   getExpanded: () => boolean;
   setExpanded: (value: boolean) => void;
+  headerless: boolean;
+  getHeaderless: () => boolean;
+  setHeaderless: (value: boolean) => void;
   doToggle: (event?: ComponentEvent) => boolean;
 }
 
@@ -161,6 +186,19 @@ export interface Remochi_Dialog extends ControlMembers {
   doPromptChange: (event?: ComponentEvent) => boolean;
 }
 
+/** remochi.DialogSurface */
+export interface Remochi_DialogSurface extends ControlMembers {
+  title: string;
+  getTitle: () => string;
+  setTitle: (value: string) => void;
+  size: "small" | "default" | "large";
+  getSize: () => ("small" | "default" | "large");
+  setSize: (value: "small" | "default" | "large") => void;
+  tone: "normal" | "warning" | "error";
+  getTone: () => ("normal" | "warning" | "error");
+  setTone: (value: "normal" | "warning" | "error") => void;
+}
+
 /** remochi.Divider */
 export interface Remochi_Divider extends ControlMembers {
   orientation: "horizontal" | "vertical";
@@ -192,6 +230,22 @@ export interface Remochi_Dropdown extends ControlMembers {
   getMaxHeight: () => number;
   setMaxHeight: (value: number) => void;
   doChange: (event?: ComponentEvent) => boolean;
+}
+
+/** remochi.FilterButton */
+export interface Remochi_FilterButton extends ControlMembers {
+  active: boolean;
+  getActive: () => boolean;
+  setActive: (value: boolean) => void;
+  count: unknown;
+  getCount: () => unknown;
+  setCount: (value: unknown) => void;
+  appearance: "soft" | "line";
+  getAppearance: () => ("soft" | "line");
+  setAppearance: (value: "soft" | "line") => void;
+  disabled: boolean;
+  getDisabled: () => boolean;
+  setDisabled: (value: boolean) => void;
 }
 
 /** remochi.FloatingPanel */
@@ -241,6 +295,14 @@ export interface Remochi_Header extends ControlMembers {
   setCustomClasses: (value: string) => void;
 }
 
+/** remochi.IndexBar */
+export interface Remochi_IndexBar extends ControlMembers {
+  items: unknown[];
+  getItems: () => unknown[];
+  setItems: (value: unknown[]) => void;
+  doSelect: (event?: ComponentEvent) => boolean;
+}
+
 /** remochi.Input */
 export interface Remochi_Input extends ControlMembers {
   value: string;
@@ -269,12 +331,21 @@ export interface Remochi_Input extends ControlMembers {
 
 /** remochi.Item */
 export interface Remochi_Item extends ControlMembers {
+  interactive: boolean;
+  getInteractive: () => boolean;
+  setInteractive: (value: boolean) => void;
+  childrenPlacement: "body" | "right";
+  getChildrenPlacement: () => ("body" | "right");
+  setChildrenPlacement: (value: "body" | "right") => void;
   title: unknown;
   getTitle: () => unknown;
   setTitle: (value: unknown) => void;
   subtitle: unknown;
   getSubtitle: () => unknown;
   setSubtitle: (value: unknown) => void;
+  iconLabel: unknown;
+  getIconLabel: () => unknown;
+  setIconLabel: (value: unknown) => void;
   icon: unknown;
   getIcon: () => unknown;
   setIcon: (value: unknown) => void;
@@ -290,14 +361,17 @@ export interface Remochi_Item extends ControlMembers {
   hoverable: boolean;
   getHoverable: () => boolean;
   setHoverable: (value: boolean) => void;
-  variant: "default" | "compact" | "detailed";
-  getVariant: () => ("default" | "compact" | "detailed");
-  setVariant: (value: "default" | "compact" | "detailed") => void;
+  variant: "default" | "compact" | "detailed" | "plain";
+  getVariant: () => ("default" | "compact" | "detailed" | "plain");
+  setVariant: (value: "default" | "compact" | "detailed" | "plain") => void;
   doIconTap: (event?: ComponentEvent) => boolean;
 }
 
 /** remochi.Label */
 export interface Remochi_Label extends ControlMembers {
+  as: string;
+  getAs: () => string;
+  setAs: (value: string) => void;
   level: number;
   getLevel: () => number;
   setLevel: (value: number) => void;
@@ -438,6 +512,9 @@ export interface Remochi_Radio extends ControlMembers {
   disabled: boolean;
   getDisabled: () => boolean;
   setDisabled: (value: boolean) => void;
+  controlled: boolean;
+  getControlled: () => boolean;
+  setControlled: (value: boolean) => void;
   doChange: (event?: ComponentEvent) => boolean;
 }
 
@@ -553,6 +630,9 @@ export interface Remochi_Slider extends ControlMembers {
   step: number;
   getStep: () => number;
   setStep: (value: number) => void;
+  compact: boolean;
+  getCompact: () => boolean;
+  setCompact: (value: boolean) => void;
   color: unknown;
   getColor: () => unknown;
   setColor: (value: unknown) => void;
@@ -753,6 +833,19 @@ export interface Remochi_ThemeWrapper extends ControlMembers {
   toggleTheme: (...args: any[]) => any;
 }
 
+/** remochi.TileButton */
+export interface Remochi_TileButton extends ControlMembers {
+  size: unknown;
+  getSize: () => unknown;
+  setSize: (value: unknown) => void;
+  caption: unknown;
+  getCaption: () => unknown;
+  setCaption: (value: unknown) => void;
+  disabled: boolean;
+  getDisabled: () => boolean;
+  setDisabled: (value: boolean) => void;
+}
+
 /** remochi.Toggle */
 export interface Remochi_Toggle extends ControlMembers {
   value: boolean;
@@ -777,6 +870,16 @@ export interface Remochi_Toggle extends ControlMembers {
   getLabelOff: () => string;
   setLabelOff: (value: string) => void;
   doChange: (event?: ComponentEvent) => boolean;
+}
+
+/** remochi.ToolButton */
+export interface Remochi_ToolButton extends ControlMembers {
+  size: number;
+  getSize: () => number;
+  setSize: (value: number) => void;
+  disabled: boolean;
+  getDisabled: () => boolean;
+  setDisabled: (value: boolean) => void;
 }
 
 /** remochi.Video */
@@ -845,6 +948,12 @@ export interface Remochi_Wizard extends ControlMembers {
   step: number;
   getStep: () => number;
   setStep: (value: number) => void;
+  finishLabel: string;
+  getFinishLabel: () => string;
+  setFinishLabel: (value: string) => void;
+  finishVariant: "normal" | "warning" | "affirmative" | "blue";
+  getFinishVariant: () => ("normal" | "warning" | "affirmative" | "blue");
+  setFinishVariant: (value: "normal" | "warning" | "affirmative" | "blue") => void;
   doComplete: (event?: ComponentEvent) => boolean;
   doCancel: (event?: ComponentEvent) => boolean;
   doStepChange: (event?: ComponentEvent) => boolean;
@@ -868,10 +977,22 @@ export interface Remochi_WizardStep extends ControlMembers {
   doNext: (event?: ComponentEvent) => boolean;
 }
 
+/** remochi.WizardText */
+export interface Remochi_WizardText extends ControlMembers {
+  part: "title" | "description";
+  getPart: () => ("title" | "description");
+  setPart: (value: "title" | "description") => void;
+}
+
+/** remochi.WordDivider */
+export interface Remochi_WordDivider extends ControlMembers {
+}
+
 declare module '@duyo/core' {
   interface KindTypes {
     "remochi.Avatar": Remochi_Avatar;
     "remochi.Badge": Remochi_Badge;
+    "remochi.Breadcrumb": Remochi_Breadcrumb;
     "remochi.Button": Remochi_Button;
     "remochi.Checkbox": Remochi_Checkbox;
     "remochi.Collapsable": Remochi_Collapsable;
@@ -880,12 +1001,15 @@ declare module '@duyo/core' {
     "remochi.CollapsableItem": Remochi_CollapsableItem;
     "remochi.DateInput": Remochi_DateInput;
     "remochi.Dialog": Remochi_Dialog;
+    "remochi.DialogSurface": Remochi_DialogSurface;
     "remochi.Divider": Remochi_Divider;
     "remochi.Dropdown": Remochi_Dropdown;
+    "remochi.FilterButton": Remochi_FilterButton;
     "remochi.FloatingPanel": Remochi_FloatingPanel;
     "remochi.GridList": Remochi_GridList;
     "remochi.GridListImageItem": Remochi_GridListImageItem;
     "remochi.Header": Remochi_Header;
+    "remochi.IndexBar": Remochi_IndexBar;
     "remochi.Input": Remochi_Input;
     "remochi.Item": Remochi_Item;
     "remochi.Label": Remochi_Label;
@@ -911,10 +1035,14 @@ declare module '@duyo/core' {
     "remochi.Table": Remochi_Table;
     "remochi.TextArea": Remochi_TextArea;
     "remochi.ThemeWrapper": Remochi_ThemeWrapper;
+    "remochi.TileButton": Remochi_TileButton;
     "remochi.Toggle": Remochi_Toggle;
+    "remochi.ToolButton": Remochi_ToolButton;
     "remochi.Video": Remochi_Video;
     "remochi.ViewSelectButton": Remochi_ViewSelectButton;
     "remochi.Wizard": Remochi_Wizard;
     "remochi.WizardStep": Remochi_WizardStep;
+    "remochi.WizardText": Remochi_WizardText;
+    "remochi.WordDivider": Remochi_WordDivider;
   }
 }

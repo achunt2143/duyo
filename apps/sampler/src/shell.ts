@@ -45,20 +45,28 @@ kind({
         },
         // The ThemeWrapper's accessibility and ground modes, written to <html> as data attributes.
         {
-          kind: 'duyo.FittableColumns',
-          align: 'center',
-          gap: 'md',
-          padding: 'md',
-          style: 'flex-wrap: wrap; padding-top: 0;',
-          components: MODES.flatMap((mode) => [
-            { kind: 'remochi.Label', content: mode.label },
+          kind: 'remochi.Collapsable',
+          name: 'previewSettings',
+          title: 'Preview settings',
+          expanded: false,
+          components: [
             {
-              kind: 'remochi.ViewSelectButton',
-              name: `${mode.property}Select`,
-              items: mode.choices.map((choice) => ({ content: capitalised(choice), value: choice })),
-              onSelect: 'modeSelected',
+              kind: 'duyo.FittableColumns',
+              align: 'center',
+              gap: 'md',
+              padding: 'md',
+              style: 'flex-wrap: wrap; padding-top: 0;',
+              components: MODES.flatMap((mode) => [
+                { kind: 'remochi.Label', content: mode.label },
+                {
+                  kind: 'remochi.ViewSelectButton',
+                  name: `${mode.property}Select`,
+                  items: mode.choices.map((choice) => ({ content: capitalised(choice), value: choice })),
+                  onSelect: 'modeSelected',
+                },
+              ]),
             },
-          ]),
+          ],
         },
         {
           kind: 'duyo.FittableColumns',
@@ -67,7 +75,8 @@ kind({
             {
               kind: 'remochi.List',
               name: 'nav',
-              style: 'width: 260px; overflow-y: auto;',
+              classes: 'mochi-navigation sampler-nav',
+              style: 'width: clamp(136px, 24vw, 260px); overflow-y: auto; flex: none;',
               components: SECTIONS.map((section) => ({
                 kind: 'remochi.Item',
                 name: `nav_${section.key}`,
@@ -79,11 +88,12 @@ kind({
             { name: 'stage', fit: true, style: 'overflow-y: auto;' },
           ],
         },
+        { tag: 'footer', name: 'lastEvent', style: 'font: 12px/1.5 ui-monospace, monospace; padding: 4px 16px; min-height: 2em; opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-top: 1px solid rgba(127,127,127,0.3);', content: 'Events appear here.' },
         {
-          tag: 'footer',
-          name: 'log',
-          style: 'font: 12px/1.5 ui-monospace, monospace; padding: 8px 16px; min-height: 9em; opacity: 0.85; white-space: pre-wrap; border-top: 1px solid rgba(127,127,127,0.3);',
-          content: 'Events appear here.',
+          kind: 'remochi.Collapsable',
+          title: 'Event details',
+          expanded: false,
+          components: [{ tag: 'pre', name: 'log', style: 'font: 12px/1.5 ui-monospace, monospace; margin: 0; padding: 4px 16px; max-height: 8em; overflow: auto; white-space: pre-wrap;' }],
         },
       ],
     },
@@ -105,7 +115,8 @@ kind({
     this.$.stage!.createComponent({ kind: section.kind, name: 'section' }, { owner: this });
     for (const s of SECTIONS) this.$[`nav_${s.key}`]!.setSelected(s.key === key);
     this.lines = [];
-    this.$.log!.setContent(`${section.title}: events appear here.`);
+    this.$.lastEvent!.setContent(`${section.title}: events appear here.`);
+    this.$.log!.setContent('');
   },
 
   themeToggled(_sender: Component, event: ComponentEvent) {
@@ -124,6 +135,7 @@ kind({
   appendLog(_sender: Component, event: ComponentEvent) {
     const lines: string[] = [...(this.lines ?? []), String(event['text'])].slice(-LOG_LINES);
     this.lines = lines;
+    this.$.lastEvent!.setContent(lines.at(-1) ?? 'Events appear here.');
     this.$.log!.setContent(lines.join('\n'));
     return true;
   },

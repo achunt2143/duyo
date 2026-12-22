@@ -167,6 +167,7 @@ To add your own UI library, see [docs/writing-a-pack.md](docs/writing-a-pack.md)
 | | |
 | --- | --- |
 | [docs/views.md](docs/views.md) | Views, typed kinds, run-time specs and the designer. |
+| [Designing with Remochi](docs/designing-with-remochi.md) | Typography, navigation, action labels and preview checks. |
 | [docs/writing-a-pack.md](docs/writing-a-pack.md) | Bring your own UI library. |
 | [docs/enyo-alignment.md](docs/enyo-alignment.md) | What maps from Enyo, and what differs. |
 | [packages/remochi](packages/remochi/README.md) | The Remochi pack: every kind, the renamed properties, and known Remochi issues. |

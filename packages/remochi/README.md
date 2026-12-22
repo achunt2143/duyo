@@ -4,12 +4,14 @@
 
 Every [Remochi](https://www.npmjs.com/package/remochi) component as a Duyo kind.
 
+See [Designing with Remochi](../../docs/designing-with-remochi.md) for layout, emphasis and preview checks.
+
 This is an ordinary pack. It is built with `adapt()` from `@duyojs/duyo/react`, depends on the
 framework only through public exports, and is optional: nothing in `@duyojs/duyo`,
 `@duyojs/duyo/layout` or `@duyojs/duyo/react` knows it exists. See [docs/writing-a-pack.md](../../docs/writing-a-pack.md)
 to build one for another library.
 
-Requires `remochi` ^0.6.0, a peer dependency, so your app chooses the version:
+Requires `remochi` ^0.7.0, a peer dependency, so your app chooses the version:
 
 ```bash
 npm install @duyojs/duyo remochi
@@ -44,24 +46,45 @@ renderInto(runtime.create({ kind: 'App.Settings' }), createRenderer(packs), docu
 
 ## Kinds
 
-All 44 Remochi components, plus `remochi.WizardStep`. A test fails if Remochi exports a
+All Remochi components, plus `remochi.WizardStep`. A test fails if Remochi exports a
 component the pack does not cover.
 
 | Group | Kinds |
 | --- | --- |
-| Buttons | `Button`, `ViewSelectButton`, `Toggle`, `Checkbox`, `Radio` |
+| Buttons | `Button`, `ToolButton`, `TileButton`, `FilterButton`, `ViewSelectButton`, `Toggle`, `Checkbox`, `Radio` |
 | Fields | `Input`, `TextArea`, `RichText`, `Dropdown`, `NumberInput`, `Slider`, `DateInput` |
-| Display | `ProgressBar`, `Spinner`, `Badge`, `Avatar`, `Header`, `Label`, `Subheader`, `Divider`, `NubbinDivider` |
-| Lists and data | `Item`, `List`, `ListHeader`, `ListItem`, `GridList`, `GridListImageItem`, `Table`, `Pagination` |
+| Display | `ProgressBar`, `Spinner`, `Badge`, `Avatar`, `Header`, `Label`, `Subheader`, `Divider`, `WordDivider`, `NubbinDivider` |
+| Lists and data | `Breadcrumb`, `IndexBar`, `Item`, `List`, `ListHeader`, `ListItem`, `GridList`, `GridListImageItem`, `Table`, `Pagination` |
 | Panels | `Repanel`, `FloatingPanel`, `RepanelStack`, `Collapsable`, `CollapsableHeader`, `CollapsableItem`, `CollapsableFooter` |
 | Sliding menu | `SlidingMenu`, `SlidingMenuContentShifter`, `SlidingMenuItem`, `SlidingMenuItemGroup` |
-| Overlays | `Dialog`, `PopupPanel` |
+| Overlays | `Dialog`, `DialogSurface`, `PopupPanel` |
 | Media | `Video` |
-| Flow | `Wizard`, `WizardStep` |
+| Flow | `Wizard`, `WizardText`, `WizardStep` |
 | Theme | `ThemeWrapper` |
 
-All are `mochi.<Name>`. Published defaults match Remochi's own, so an unconfigured kind
+All are `remochi.<Name>`. Published defaults match Remochi's own, so an unconfigured kind
 looks exactly like the plain component.
+
+## Choosing a control
+
+Use `Button` for a written command, `ToolButton` for a named local action such as
+clearing a field and `TileButton` for a launch target. A `FilterButton` takes
+`active`, an optional `count` and an appearance of `line` or `soft`. Its owner
+updates the selection on `ontap`. Use `Radio` for one saved choice in a group.
+
+Set `interactive: true` on an `Item` to give the row one tap target and keyboard
+focus. Use `variant: 'plain'` for custom row content. For an independent switch,
+leave the row passive and set `childrenPlacement: 'right'`. Use `Slider.compact`
+where a separate readout already shows the value. Supply `attributes['aria-label']`
+on the kind. The adapter passes the name to the interactive element, including
+when the name changes.
+
+`Breadcrumb.current` identifies the current path segment. Set `first` on the
+first segment to omit its leading chevron. `IndexBar` takes an array of
+`{ value, label?, disabled? }` items and raises `onSelect` with `{ value }`.
+For an `Avatar`, use `initials` for a custom monogram and `pixels` for a specific
+size. Use `WizardText.part` for a step title or description. Use `DialogSurface`
+only inside a host that manages the overlay, dismissal and focus itself.
 
 ## How Remochi maps to Duyo
 
@@ -78,6 +101,12 @@ keep Remochi's name: `onToggle`, `onOpenChange`, `onSelect`, `onRowTap`, `onIcon
 **State lives on the component.** Every controllable value is a published property the
 control writes back to: `value`, `checked`, `selected`, `expanded`, `open`, `activeIndex`,
 `step`, `currentPage`, `theme`. Set it from code and the control follows.
+
+For radios, give peers the same `group` and distinct `value`s. Use `onChange` to
+handle a choice from the label, the mark or the keyboard. Set `controlled: true`
+when a parent owns the selection. The event requests a change and the owner
+sets each peer's `checked` state from the accepted value. A rejected write
+leaves the previous choice intact. Classes and attributes go on the label.
 
 Additional Remochi customization props exposed on kinds: `Button.appearance` (`'caps' | 'drop'`),
 `Header.customClasses`, `Header.size` (`'header' | 'display'`), `Wizard.step`, `Dialog.tone`
@@ -131,7 +160,7 @@ are re-exported for hand-written bindings.
 
 ## Remochi notes
 
-Found by building and testing the pack. Checked against remochi 0.6.0; the pack works
+Found by building and testing the pack. Checked against remochi 0.7.0; the pack works
 around the ones that affect it.
 
 - **`remochi.d.ts` note:** `remochi.d.ts` still declares `Dropdown.searchable`, which the source no

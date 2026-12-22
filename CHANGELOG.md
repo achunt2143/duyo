@@ -2,6 +2,38 @@
 
 All notable changes to Duyo. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.4.0 — 2026-12-21
+
+### Remochi pack (`@duyo/remochi`, `@duyojs/duyo/remochi`)
+
+- **Requires `remochi` `^0.7.0`.** The new kinds use components that earlier versions do not have.
+- **New kinds:** `remochi.ToolButton`, `remochi.TileButton`, `remochi.FilterButton`, `remochi.Breadcrumb`,
+  `remochi.IndexBar` (raises `onSelect` with `{ value }`), `remochi.WordDivider`, `remochi.DialogSurface` and
+  `remochi.WizardText`.
+- **New properties:** `Avatar.initials` / `pixels`, `Button.expanded`, `Collapsable.headerless`, `Item.interactive` /
+  `childrenPlacement` / `iconLabel` / `variant: 'plain'`, `Radio.controlled`, `Slider.compact`, `Wizard.finishLabel` /
+  `finishVariant`, and `Label.as`.
+- `remochi.Header` renders nested components on the baseline beside its `content`, also when it is a Repanel's first
+  Header reaching a peek.
+- An `aria-label` in a kind's `attributes` reaches the control itself, not the element around it.
+- An `Item`'s icon is part of the row unless `onIconTap` is handled. An `Item` can hold a switch or another action
+  without taking its taps. A `Badge` leaves its ink to the theme unless `color` is set.
+
+### React adapter (`@duyo/react`)
+
+- `adapt`'s `host` may be a function of the node, and `forwardAriaLabel` passes the accessible name to the component.
+
+### Views (`@duyo/views`)
+
+- Generated types for a view with no named components pass a strict lint: no unused `Instance` import, and `Named` is
+  `Record<never, never>`.
+
+### Apps
+
+- The designer's Files and Inspector panes can be hidden, and its layout fits narrow windows.
+- The sampler's preview settings and event details fold away, and it shows `WordDivider`.
+- New guide: [Designing with Remochi](docs/designing-with-remochi.md).
+
 ## 1.3.0 — 2026-12-01
 
 ### Onyx pack (`@duyo/onyx`, `@duyojs/duyo/onyx`)

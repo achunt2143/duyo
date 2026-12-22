@@ -40,9 +40,11 @@ export interface AdaptOptions {
    *   wrapper would get in the way.
    * - `none`: dropped.
    */
-  host?: 'wrap' | 'props' | 'none';
+  host?: HostMode | ((node: BindingProps['node']) => HostMode);
   /** Base style for the wrapper, under the user's own style and layout. */
   hostStyle?: CSSProperties;
+  /** Put the accessible name on the interactive component inside a layout wrapper. */
+  forwardAriaLabel?: boolean;
   /**
    * React `key` for the library element. Use it to remount a library component that only
    * reads a prop at mount, when the value changes from outside.
@@ -74,7 +76,7 @@ const joinClasses = (...classes: unknown[]) =>
  *     })
  */
 export function adapt(options: AdaptOptions): PackEntry {
-  const { name, component: Library, host = 'wrap', hostStyle } = options;
+  const { name, component: Library, host: hostMode = 'wrap', hostStyle } = options;
 
   const kind: KindDefinition = {
     ...options.members,
@@ -86,6 +88,7 @@ export function adapt(options: AdaptOptions): PackEntry {
 
   function Adapted(bindingProps: BindingProps): ReactNode {
     const { node, hostProps, children, childNodes } = bindingProps;
+    const host = typeof hostMode === 'function' ? hostMode(node) : hostMode;
     const mapped = options.props ? options.props(node, bindingProps) : {};
     const key = options.key?.(node);
     // An empty array would defeat a library's own default children.
@@ -134,10 +137,15 @@ export function adapt(options: AdaptOptions): PackEntry {
       });
     }
 
-    const inner = createElement(Library, { key, ...defaults, ...mapped });
+    const { onClick: _onClick, onDoubleClick: _onDoubleClick, ...rest } = hostProps;
+    const accessibleName = options.forwardAriaLabel ? rest['aria-label'] : undefined;
+    if (accessibleName != null) delete rest['aria-label'];
+    const inner = createElement(Library, {
+      key, ...defaults, ...mapped,
+      ...(accessibleName != null ? { 'aria-label': accessibleName } : {}),
+    });
     if (host === 'none') return inner;
 
-    const { onClick: _onClick, onDoubleClick: _onDoubleClick, ...rest } = hostProps;
     const wrapperProps = {
       ...rest,
       onClick: tap,
@@ -174,3 +182,5 @@ export function createPack(name: string, entries: readonly PackEntry[], options:
   };
   return options.wrapper ? { ...pack, wrapper: options.wrapper } : pack;
 }
+
+type HostMode = 'wrap' | 'props' | 'none';
